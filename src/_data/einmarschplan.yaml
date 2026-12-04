@@ -337,21 +337,13 @@ termine:
 - datum: '2027-02-03'
   eigen: true
   titel: Kinderfest
-  treffen: '14:00'
+  treffen: 14:00 / 16:30
   treffpunkt: Propsteihaus
   praesident: Tamino
   fahrt: PKW
-  dabei: [kindermannschaft, kinderelferrat]
-  tanz: [crazy-kids, tanzmaeuse]
-- datum: '2027-02-03'
-  eigen: true
-  titel: Kinderfest
-  treffen: '16:30'
-  treffpunkt: Propsteihaus
-  praesident: Tamino
-  fahrt: PKW
-  dabei: [prinzenmannschaft, jugendrat, prinzenmariechen]
-  tanz: [blue-babes, little-blue-babes]
+  dabei: [prinzenmannschaft, kindermannschaft, jugendrat, kinderelferrat, prinzenmariechen]
+  tanz: [blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: 'Treffen 14:00 Uhr: Kindermannschaft, Kinderelferrat, Crazy Kids, Tanzmäuse · 16:30 Uhr: Prinzenmannschaft, Jugendrat, Prinzenmariechen, Blue Babes, Little Blue Babes'
 - datum: '2027-02-04'
   titel: Kita Zipfelmütze
   treffpunkt: Kita Zipfelmütze
