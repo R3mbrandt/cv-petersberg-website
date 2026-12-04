@@ -142,6 +142,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------------------------------------------
+  //  Einmarschplan (Für Aktive): Gruppe filtern (?gruppe=… in der Adresse,
+  //  zum Teilen/Lesezeichen), vergangene Tage einklappen, drucken.
+  // ---------------------------------------------------------------
+  const plan = document.querySelector("[data-emp]");
+  if (plan) {
+    const auswahl = plan.querySelector("[data-emp-gruppe]");
+    const tage = [...plan.querySelectorAll("[data-emp-tag]")];
+    const vergangenKnopf = plan.querySelector("[data-emp-vergangene]");
+    const druckKnopf = plan.querySelector("[data-emp-drucken]");
+    const leer = plan.querySelector("[data-emp-leer]");
+    let zeigeVergangene = false;
+    const istVergangen = (tag) => tag.dataset.datum < heute();
+
+    const anwenden = () => {
+      const gruppe = auswahl.value;
+      plan.toggleAttribute("data-auswahl", !!gruppe);
+      let sichtbar = 0, vergangen = 0;
+      tage.forEach((tag) => {
+        let treffer = 0;
+        tag.querySelectorAll("[data-emp-eintrag]").forEach((e) => {
+          const chip = gruppe && e.querySelector(`[data-gruppe="${CSS.escape(gruppe)}"]`);
+          e.querySelectorAll(".is-meine").forEach((c) => c.classList.remove("is-meine"));
+          if (chip) chip.classList.add("is-meine");
+          const passt = !gruppe || !!chip || e.hasAttribute("data-emp-alle");
+          e.hidden = !passt;
+          if (passt) treffer++;
+        });
+        const alt = istVergangen(tag);
+        if (alt && treffer) vergangen++;
+        tag.hidden = !treffer || (alt && !zeigeVergangene);
+        if (!tag.hidden) sichtbar++;
+      });
+      leer.hidden = sichtbar > 0;
+      vergangenKnopf.hidden = !vergangen || zeigeVergangene;
+      vergangenKnopf.textContent = `Vergangene Einmärsche anzeigen (${vergangen})`;
+    };
+
+    const start = new URLSearchParams(location.search).get("gruppe");
+    if (start && [...auswahl.options].some((o) => o.value === start)) auswahl.value = start;
+    auswahl.addEventListener("change", () => {
+      const url = new URL(location.href);
+      if (auswahl.value) url.searchParams.set("gruppe", auswahl.value);
+      else url.searchParams.delete("gruppe");
+      history.replaceState(null, "", url);
+      anwenden();
+    });
+    vergangenKnopf.addEventListener("click", () => { zeigeVergangene = true; anwenden(); });
+    druckKnopf.hidden = false;
+    druckKnopf.addEventListener("click", () => window.print());
+    anwenden();
+  }
+
+  // ---------------------------------------------------------------
   //  Bildvergrößerung: Links mit data-lightbox öffnen das große Foto.
   //  Ohne JavaScript öffnet der Link einfach die Bilddatei.
   // ---------------------------------------------------------------

@@ -1,0 +1,75 @@
+{#- Einmarschplan aus src/_data/einmarschplan.yaml. Filter, Ausblenden vergangener Tage
+    und Drucken übernimmt main.js; ohne JavaScript ist der ganze Plan sichtbar. #}
+{%- set ep = einmarschplan %}
+{%- set ROLLEN = { tanz: "Tanz", sonderdienst: "Sonderdienstplan", freiwillig: "freiwillig" } %}
+{%- macro offen(wert, text="wird bekanntgegeben") %}{% if wert == "offen" %}<span class="emp-offen">{{ text }}</span>{% else %}{{ wert }}{% endif %}{% endmacro %}
+<section class="emp" id="einmarschplan" data-emp>
+  <div class="emp-kopf">
+    <h2>{{ ep.titel }}</h2>
+    {% if ep.stand %}<p class="emp-stand">Stand: {{ ep.stand | datum("short") }}</p>{% endif %}
+  </div>
+
+  <div class="emp-werkzeuge">
+    <label class="emp-filter">
+      <span>Meine Gruppe</span>
+      <select data-emp-gruppe>
+        <option value="">Alle Gruppen</option>
+        {%- for g in ep.gruppen %}
+        <option value="{{ g.id }}">{{ g.name }}</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <button type="button" class="btn btn-ghost" data-emp-vergangene hidden>Vergangene Einmärsche anzeigen</button>
+    <button type="button" class="btn btn-ghost" data-emp-drucken hidden>Plan drucken</button>
+  </div>
+
+  <ul class="emp-legende" aria-label="Legende">
+    <li><span class="emp-chip">Gruppe</span> ist dabei</li>
+    <li><span class="emp-chip emp-chip--tanz">Gruppe <span class="emp-rolle">Tanz</span></span> tanzt</li>
+    <li><span class="emp-chip emp-chip--sonderdienst">Gruppe <span class="emp-rolle">Sonderdienstplan</span></span> siehe Sonderdienstplan</li>
+    <li><span class="emp-chip emp-chip--freiwillig">Gruppe <span class="emp-rolle">freiwillig</span></span> wer möchte</li>
+    <li><span class="emp-marke">CVP</span> eigene Veranstaltung</li>
+  </ul>
+
+  <p class="emp-leer" data-emp-leer hidden>Für diese Gruppe stehen keine weiteren Einmärsche im Plan.</p>
+
+  {%- for datum, liste in ep.termine | groupby("datum") %}
+  <section class="emp-tag" data-emp-tag data-datum="{{ datum }}">
+    <h3 class="emp-datum"><time datetime="{{ datum }}">{{ datum | datum }}</time></h3>
+    <ol class="emp-liste">
+      {%- for t in liste %}
+      {%- set hatGruppen = (t.dabei or t.tanz or t.sonderdienst or t.freiwillig) %}
+      <li class="emp-eintrag{% if t.eigen %} emp-eintrag--eigen{% endif %}" data-emp-eintrag{% if not hatGruppen %} data-emp-alle{% endif %}>
+        <p class="emp-zeit">
+          {%- if t.treffen == "offen" %}<span class="emp-offen">Zeit folgt</span>
+          {%- elif t.treffen and ":" in t.treffen %}{{ t.treffen }}<small>Uhr</small>
+          {%- elif t.treffen %}<small>{{ t.treffen }}</small>
+          {%- else %}<small>–</small>{% endif -%}
+        </p>
+        <div class="emp-inhalt">
+          <h4 class="emp-titel">{{ t.titel }}{% if t.eigen %} <span class="emp-marke">CVP</span>{% endif %}</h4>
+          <p class="emp-meta">
+            {%- if t.treffpunkt %}<span>Treffpunkt: {{ t.treffpunkt }}</span>{% endif %}
+            {%- if t.fahrt %}<span>{% if t.fahrt == "offen" %}Fahrt: <span class="emp-offen">wird bekanntgegeben</span>{% else %}{{ t.fahrt }}{% endif %}</span>{% endif %}
+            {%- if t.praesident %}<span>Präsident: {{ offen(t.praesident) }}</span>{% endif -%}
+          </p>
+          {% if t.hinweis %}<p class="emp-hinweis">{{ t.hinweis }}</p>{% endif %}
+          {%- if hatGruppen %}
+          <ul class="emp-gruppen">
+            {%- for g in ep.gruppen %}
+            {%- set rolle = "tanz" if g.id in (t.tanz or []) else ("sonderdienst" if g.id in (t.sonderdienst or []) else ("freiwillig" if g.id in (t.freiwillig or []) else ("dabei" if g.id in (t.dabei or []) else ""))) %}
+            {%- if rolle %}
+            <li class="emp-chip{% if rolle != 'dabei' %} emp-chip--{{ rolle }}{% endif %}" data-gruppe="{{ g.id }}">{{ g.name }}{% if ROLLEN[rolle] %} <span class="emp-rolle">{{ ROLLEN[rolle] }}</span>{% endif %}</li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+          {%- else %}
+          <p class="emp-hinweis"><span class="emp-offen">Teilnehmende Gruppen werden bekanntgegeben</span></p>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+</section>

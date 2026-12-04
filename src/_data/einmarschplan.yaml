@@ -1,0 +1,519 @@
+# Einmarschplan für die Seite „Für Aktive“ – im CMS unter „Einmarschplan“ bearbeiten.
+# Rollen je Termin: dabei (X), tanz (T), sonderdienst (S = Sonderdienstplan), freiwillig ((X)).
+# „offen“ wird auf der Seite als „wird bekanntgegeben“ angezeigt.
+titel: Einmarschplan Kampagne 2026/27
+stand: '2026-12-04'
+gruppen:
+- id: prinzenmannschaft
+  name: Prinzenmannschaft
+- id: kindermannschaft
+  name: Kindermannschaft
+- id: elferrat
+  name: Elferrat
+- id: ratsfrauen
+  name: Ratsfrauen
+- id: jugendrat
+  name: Jugendrat
+- id: kinderelferrat
+  name: Kinderelferrat
+- id: green-diamonds
+  name: Green Diamonds
+- id: shotzz
+  name: Shotzz
+- id: tanzmariechen
+  name: Tanzmariechen
+- id: prinzenmariechen
+  name: Prinzenmariechen
+- id: blue-babes
+  name: Blue Babes
+- id: little-blue-babes
+  name: Little Blue Babes
+- id: crazy-kids
+  name: Crazy Kids
+- id: tanzmaeuse
+  name: Tanzmäuse
+termine:
+- datum: '2027-01-02'
+  eigen: true
+  titel: Mitgliederversammlung
+  treffen: '18:00'
+  treffpunkt: Bürgerstuben
+  praesident: Es
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat]
+  tanz: [green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-01-02'
+  titel: Gardeturnier Rommerz
+  treffen: '21:15'
+  treffpunkt: Bürgerstuben
+  praesident: Es
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-03'
+  eigen: true
+  titel: Promiverhaftung
+  treffen: 09:15
+  treffpunkt: Bürgerstuben
+  praesident: Roland / Jochen
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft]
+  tanz: [green-diamonds, prinzenmariechen, blue-babes]
+- datum: '2027-01-03'
+  titel: Prinzen und Freundsch. Böckels
+  treffen: '15:30'
+  treffpunkt: Bürgerstuben
+  praesident: Tamino
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, prinzenmariechen]
+  tanz: [blue-babes, little-blue-babes]
+- datum: '2027-01-06'
+  titel: Büttenbattle
+  treffen: '19:00'
+  treffpunkt: KUZ Horas
+  fahrt: PKW
+  dabei: [prinzenmannschaft, prinzenmariechen]
+- datum: '2027-01-08'
+  eigen: true
+  titel: Tanz der Teufel
+  treffen: '19:15'
+  treffpunkt: Propsteihaus
+  praesident: Tamino / Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft]
+  tanz: [green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes]
+  sonderdienst: [elferrat, ratsfrauen]
+- datum: '2027-01-08'
+  titel: Autohaus Enders
+  treffen: '18:15'
+  treffpunkt: Propsteihaus
+  praesident: Roland
+  fahrt: PKW
+  dabei: [kindermannschaft, kinderelferrat]
+  tanz: [crazy-kids]
+- datum: '2027-01-09'
+  titel: Kids Dance Künzell
+  treffen: '14:15'
+  treffpunkt: Propsteihaus
+  fahrt: PKW
+  tanz: [blue-babes, little-blue-babes]
+- datum: '2027-01-09'
+  titel: Flaggenhissen Autohaus Jakob
+  treffen: '13:45'
+  treffpunkt: Autohaus Jakob
+  praesident: Es
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, prinzenmariechen]
+- datum: '2027-01-09'
+  titel: Träänker Revue
+  treffen: '19:45'
+  treffpunkt: Propsteihaus
+  praesident: Jochen
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, shotzz, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-09'
+  titel: Gardeabend Bad Salzschlirf
+  praesident: Jochen
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-10'
+  titel: Generalmobilmachung
+  treffen: '13:15'
+  treffpunkt: Propsteihaus
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-01-10'
+  titel: Rodetaler Rein Raus
+  treffen: im Anschluss
+  praesident: Jochen / Tamino
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, prinzenmariechen]
+  tanz: [blue-babes, little-blue-babes]
+- datum: '2027-01-10'
+  titel: Rathaussturm Künzell
+  treffen: im Anschluss
+  praesident: Jochen / Tamino
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, prinzenmariechen]
+  tanz: [blue-babes, little-blue-babes]
+- datum: '2027-01-10'
+  titel: Frühschoppen Langenbieber
+  treffen: im Anschluss
+  fahrt: PKW
+  tanz: [shotzz]
+- datum: '2027-01-10'
+  titel: U14 Haimbach
+  treffen: im Anschluss
+  praesident: Jochen / Tamino
+  fahrt: PKW
+  dabei: [kindermannschaft, kinderelferrat]
+  tanz: [crazy-kids, tanzmaeuse]
+- datum: '2027-01-15'
+  titel: Kappenabend FFW Fulda
+  treffen: '19:00'
+  treffpunkt: Propsteihaus
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen]
+  tanz: [prinzenmariechen]
+- datum: '2027-01-15'
+  titel: CC Rönshausen
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, shotzz, tanzmariechen, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-15'
+  titel: Garderevue Bronnzell
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, tanzmariechen, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-16'
+  titel: Empfang Ministerpräsident Wiesbaden
+  treffen: 08:00
+  treffpunkt: Ochsenwiese
+  fahrt: Bus
+  dabei: [prinzenmannschaft, prinzenmariechen]
+- datum: '2027-01-16'
+  titel: Kindergarden und Musketierparty Harmerz
+  treffen: '13:45'
+  treffpunkt: Propsteihaus
+  fahrt: PKW
+  tanz: [tanzmaeuse]
+- datum: '2027-01-16'
+  eigen: true
+  titel: Petersberger Schlagernacht
+  treffen: '18:15'
+  treffpunkt: Propsteihaus
+  praesident: Jochen
+  fahrt: PKW
+  dabei: [prinzenmannschaft, prinzenmariechen]
+  tanz: [green-diamonds, shotzz]
+- datum: '2027-01-17'
+  titel: Stehung Hünfeld
+  treffen: '13:00'
+  treffpunkt: Propsteihaus
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, shotzz, tanzmariechen, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-17'
+  titel: FFCK Narretei
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
+  tanz: [tanzmariechen]
+- datum: '2027-01-18'
+  titel: Fürstlichkeitentreffen
+  treffen: '17:30'
+  treffpunkt: Stadtschloss
+  fahrt: PKW
+  dabei: [prinzenmannschaft, prinzenmariechen]
+- datum: '2027-01-22'
+  titel: 1. Fremdensitzung Sickels
+  treffen: '18:45'
+  treffpunkt: Propsteihaus
+  praesident: Roland
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, prinzenmariechen]
+  tanz: [tanzmariechen]
+- datum: '2027-01-22'
+  titel: Halli Galli Großentaft
+  praesident: Roland
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, tanzmariechen, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-23'
+  titel: VinFast Angrillen Jakob
+  treffen: offen
+  treffpunkt: Propsteihaus
+  praesident: offen
+  fahrt: PKW
+- datum: '2027-01-23'
+  titel: Fremdensitzung Ostendia
+  treffen: '18:45'
+  treffpunkt: Propsteihaus
+  praesident: Jochen
+  fahrt: PKW
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, shotzz, tanzmariechen, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-23'
+  titel: Heurich/Wiesenmühle
+  treffen: offen
+  praesident: Jochen
+  fahrt: PKW
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen]
+- datum: '2027-01-23'
+  titel: Hüttenfastnacht
+  praesident: Jochen
+  fahrt: PKW
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen]
+- datum: '2027-01-24'
+  eigen: true
+  titel: Frühschoppen
+  treffen: 08:15
+  treffpunkt: Propsteihaus
+  praesident: JD / TJ / RB / ES
+  fahrt: PKW
+  dabei: [prinzenmannschaft, jugendrat, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes]
+  tanz: [green-diamonds]
+  sonderdienst: [elferrat, ratsfrauen, shotzz]
+- datum: '2027-01-24'
+  titel: Kinderfastnacht Bachrain
+  treffen: '13:30'
+  treffpunkt: Propsteihaus
+  praesident: Tamino
+  fahrt: PKW
+  dabei: [kindermannschaft, kinderelferrat]
+  tanz: [crazy-kids]
+- datum: '2027-01-28'
+  titel: Garden für Garden
+  treffen: offen
+  treffpunkt: Propsteihaus
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-29'
+  eigen: true
+  titel: Frauenfastnacht
+  treffen: '18:30'
+  treffpunkt: Propsteihaus
+  praesident: Frank / Es
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, ratsfrauen]
+  tanz: [green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-01-30'
+  titel: Dipperz
+  treffen: '18:30'
+  treffpunkt: Propsteihaus
+  praesident: Roland
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, shotzz, tanzmariechen, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-30'
+  titel: Gläserzell
+  praesident: Es
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, prinzenmariechen]
+  tanz: [tanzmariechen]
+- datum: '2027-01-30'
+  titel: Fremdensitzung Löschenrod
+  praesident: offen
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, tanzmariechen, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-01-31'
+  titel: Matinee Südend
+  treffen: offen
+  treffpunkt: Südend/Kohlhaus
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, prinzenmariechen]
+- datum: '2027-01-31'
+  titel: Kindergardentreffen Rönshausen
+  treffen: '10:00'
+  treffpunkt: Propsteihaus
+  praesident: Tamino
+  fahrt: Bus
+  dabei: [kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat]
+  tanz: [crazy-kids, tanzmaeuse]
+- datum: '2027-01-31'
+  titel: Frühschoppen Neuhof
+  treffen: '13:15'
+  treffpunkt: Propsteihaus
+  praesident: Tamino / Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, shotzz, tanzmariechen, prinzenmariechen]
+  tanz: [green-diamonds]
+- datum: '2027-01-31'
+  titel: Kinderfest Maberzell
+  praesident: Tamino / Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
+  tanz: [tanzmariechen]
+  hinweis: komplette Mannschaft
+- datum: '2027-02-03'
+  eigen: true
+  titel: Kinderfest
+  treffen: '14:00'
+  treffpunkt: Propsteihaus
+  praesident: Tamino
+  fahrt: PKW
+  dabei: [kindermannschaft, kinderelferrat]
+  tanz: [crazy-kids, tanzmaeuse]
+- datum: '2027-02-03'
+  eigen: true
+  titel: Kinderfest
+  treffen: '16:30'
+  treffpunkt: Propsteihaus
+  praesident: Tamino
+  fahrt: PKW
+  dabei: [prinzenmannschaft, jugendrat, prinzenmariechen]
+  tanz: [blue-babes, little-blue-babes]
+- datum: '2027-02-04'
+  titel: Kita Zipfelmütze
+  treffpunkt: Kita Zipfelmütze
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+- datum: '2027-02-04'
+  titel: Kita Rauschenberg
+  treffpunkt: Kita Rauschenberg
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+- datum: '2027-02-04'
+  titel: Kita Kolibri
+  treffpunkt: Kita Kolibri
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+- datum: '2027-02-04'
+  titel: Weiberfastnacht Palliativ Stiftung
+  treffen: '12:00'
+  treffpunkt: Am Bahnhof 2
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+- datum: '2027-02-05'
+  titel: Johannes-Hack-Schule
+  treffpunkt: Schule
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
+- datum: '2027-02-05'
+  titel: DRK Seniorenzentrum Roter Rain
+  treffen: '15:30'
+  treffpunkt: DRK
+  praesident: Frank
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, prinzenmariechen, blue-babes, little-blue-babes]
+  tanz: [crazy-kids, tanzmaeuse]
+- datum: '2027-02-05'
+  titel: SB Union
+  treffen: '16:45'
+  treffpunkt: Union
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-02-05'
+  titel: Nachtumzug Bachrain
+  treffen: '17:45'
+  treffpunkt: Propsteihaus
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-02-05'
+  titel: Quelle
+  treffpunkt: Quelle
+  praesident: Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen]
+- datum: '2027-02-06'
+  eigen: true
+  titel: Vereinsfastnacht
+  treffen: '18:30'
+  treffpunkt: Propsteihaus
+  praesident: Roland
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat]
+  tanz: [green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-02-07'
+  titel: Prinzen-Präsi-OB-Wecken (50)
+  treffen: '11:30'
+  treffpunkt: Stadtschloss Fulda
+  praesident: Frank
+  fahrt: offen
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen]
+- datum: '2027-02-07'
+  titel: Kinderumzug
+  treffen: '13:10'
+  treffpunkt: Propsteihaus
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: Beginn 14:00 Uhr
+- datum: '2027-02-07'
+  titel: Bierbrunnen Kämmerzell
+  praesident: Tamino / Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, prinzenmariechen]
+  tanz: [shotzz]
+- datum: '2027-02-07'
+  titel: Almendorf
+  treffen: '19:30'
+  treffpunkt: DGH Almendorf
+  praesident: Tamino / Frank
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
+  hinweis: 'Tanzmariechen: wird bekanntgegeben'
+- datum: '2027-02-08'
+  titel: Prinzenfrühstück
+  treffen: 08:00
+  treffpunkt: Propsteihaus
+  praesident: Es
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, prinzenmariechen]
+  freiwillig: [jugendrat, kinderelferrat, tanzmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-02-08'
+  titel: Rathaussturm
+  treffen: 09:30
+  treffpunkt: Rathaus
+  praesident: Es
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen]
+- datum: '2027-02-08'
+  eigen: true
+  titel: Rosenmontags-Biwak
+  treffen: 09:45
+  treffpunkt: Propsteihaus
+  praesident: Es
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat]
+  tanz: [green-diamonds, shotzz, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+- datum: '2027-02-08'
+  titel: Rosenmontagszug Fulda – Bus 1
+  treffen: '12:20'
+  treffpunkt: Propsteihaus
+  fahrt: Bus
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes]
+  hinweis: Beginn 13:33 Uhr
+- datum: '2027-02-08'
+  titel: Rosenmontagszug Fulda – Bus 2
+  treffen: '12:50'
+  treffpunkt: Propsteihaus
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: Beginn 13:33 Uhr
+- datum: '2027-02-08'
+  titel: Busrückfahrt 1
+  treffen: nach dem Zugende
+  treffpunkt: Kauflandparkplatz
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: Rückfahrt nach Petersberg
+- datum: '2027-02-08'
+  titel: Busrückfahrt 2
+  treffen: '17:00'
+  treffpunkt: Kauflandparkplatz
+  fahrt: Bus
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: Rückfahrt nach Petersberg
+- datum: '2027-02-08'
+  titel: ROMO-Party
+  treffpunkt: Propsteihaus
+  hinweis: Ausklang des Rosenmontags
+- datum: '2027-02-12'
+  titel: Fischessen
+  treffen: '16:55'
+  treffpunkt: Lioba-Kirche
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
+  hinweis: Beginn 17:00 Uhr
+- datum: '2027-02-12'
+  titel: Fischessen – Rhönblick Wissels
+  treffen: '18:00'
+  treffpunkt: Rhönblick Wissels
+  fahrt: PKW
+  dabei: [prinzenmannschaft, kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat, green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]

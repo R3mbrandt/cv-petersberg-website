@@ -91,6 +91,39 @@ collections:
               - { name: kategorie, label: Kategorie, widget: select, options: [Sitzung, Umzug, Feier, Party, Vorverkauf, Verein, Versammlung, Sonstiges], required: false }
               - { name: beschreibung, label: Beschreibung, widget: text, required: false }
               - { name: tickets, label: Ticket-Link, widget: string, required: false }
+      - name: einmarschplan
+        label: Einmarschplan (Für Aktive)
+        file: src/_data/einmarschplan.yaml
+        fields:
+          - { name: titel, label: Überschrift, widget: string, hint: "z. B. Einmarschplan Kampagne 2026/27" }
+          - { name: stand, label: "Stand (Datum)", widget: datetime, time_format: false, date_format: "DD.MM.YYYY", format: "YYYY-MM-DD", required: false }
+          - name: gruppen
+            label: Gruppen (Spalten)
+            label_singular: Gruppe
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Neue Gruppe? Hier eintragen und zusätzlich in der Auswahl unten ergänzen lassen (src/admin/config.yml)."
+            fields:
+              - { name: id, label: "Kurzname (a–z, Bindestriche)", widget: string }
+              - { name: name, label: Name, widget: string }
+          - name: termine
+            label: Einmärsche
+            label_singular: Einmarsch
+            widget: list
+            summary: "{{fields.datum}} · {{fields.treffen}} · {{fields.titel}}"
+            fields:
+              - { name: datum, label: Datum, widget: datetime, time_format: false, date_format: "DD.MM.YYYY", format: "YYYY-MM-DD" }
+              - { name: titel, label: Veranstaltung, widget: string }
+              - { name: eigen, label: "Eigene CVP-Veranstaltung", widget: boolean, required: false, default: false }
+              - { name: treffen, label: "Treffen", widget: string, required: false, hint: "HH:MM, „im Anschluss“, leer = ohne Uhrzeit, „offen“ = wird bekanntgegeben" }
+              - { name: treffpunkt, label: Treffpunkt, widget: string, required: false }
+              - { name: fahrt, label: Fahrt, widget: select, options: [Bus, PKW, offen], required: false }
+              - { name: praesident, label: Präsident, widget: string, required: false, hint: "„offen“ = wird bekanntgegeben" }
+              - { name: dabei, label: "Dabei (X)", widget: select, multiple: true, required: false, options: [{ label: "Prinzenmannschaft", value: prinzenmannschaft }, { label: "Kindermannschaft", value: kindermannschaft }, { label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Jugendrat", value: jugendrat }, { label: "Kinderelferrat", value: kinderelferrat }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen", value: tanzmariechen }, { label: "Prinzenmariechen", value: prinzenmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }] }
+              - { name: tanz, label: "Tanz (T)", widget: select, multiple: true, required: false, options: [{ label: "Prinzenmannschaft", value: prinzenmannschaft }, { label: "Kindermannschaft", value: kindermannschaft }, { label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Jugendrat", value: jugendrat }, { label: "Kinderelferrat", value: kinderelferrat }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen", value: tanzmariechen }, { label: "Prinzenmariechen", value: prinzenmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }] }
+              - { name: sonderdienst, label: "Sonderdienstplan (S)", widget: select, multiple: true, required: false, options: [{ label: "Prinzenmannschaft", value: prinzenmannschaft }, { label: "Kindermannschaft", value: kindermannschaft }, { label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Jugendrat", value: jugendrat }, { label: "Kinderelferrat", value: kinderelferrat }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen", value: tanzmariechen }, { label: "Prinzenmariechen", value: prinzenmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }] }
+              - { name: freiwillig, label: "Freiwillig ((X))", widget: select, multiple: true, required: false, options: [{ label: "Prinzenmannschaft", value: prinzenmannschaft }, { label: "Kindermannschaft", value: kindermannschaft }, { label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Jugendrat", value: jugendrat }, { label: "Kinderelferrat", value: kinderelferrat }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen", value: tanzmariechen }, { label: "Prinzenmariechen", value: prinzenmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }] }
+              - { name: hinweis, label: Hinweis, widget: string, required: false, hint: "z. B. Beginn 13:33 Uhr" }
       - name: kampagne
         label: Kampagne & Prinzenpaare
         file: src/_data/kampagne.yaml
@@ -273,21 +306,14 @@ collections:
       - { name: mitmachen, label: Mitmachen, file: src/mitmachen.md, fields: &seitenfelder [ { name: layout, widget: hidden, default: layouts/page.njk }, { name: title, label: Titel, widget: string }, { name: kicker, label: Dachzeile, widget: string, required: false }, { name: description, label: Einleitung, widget: text, required: false }, { name: body, label: Inhalt, widget: markdown } ] }
       - { name: kontakt, label: Kontakt, file: src/kontakt.md, fields: *seitenfelder }
       - name: aktive
-        label: Für Aktive (Einmarschplan)
+        label: Für Aktive
         file: src/aktive.md
         fields:
-          - { name: layout, widget: hidden, default: layouts/page.njk }
+          - { name: layout, widget: hidden, default: layouts/aktive.njk }
           - { name: permalink, widget: hidden, default: /aktive/ }
           - { name: title, label: Titel, widget: string }
           - { name: kicker, label: Dachzeile, widget: string, required: false }
           - { name: description, label: Einleitung, widget: text, required: false }
-          - name: einmarschplan
-            label: Einmarschplan
-            widget: object
-            fields:
-              - { name: titel, label: Überschrift, widget: string, hint: "z. B. Einmarschplan 2027" }
-              - { name: bild, label: Bild, widget: image }
-              - { name: pdf, label: PDF, widget: file }
-          - { name: body, label: Inhalt, widget: markdown }
+          - { name: body, label: "Text unter dem Einmarschplan", widget: markdown, hint: "Den Einmarschplan selbst bearbeitest du unter „Termine, Gruppen & Verein → Einmarschplan“." }
       - { name: impressum, label: Impressum, file: src/impressum.md, fields: *seitenfelder }
       - { name: datenschutz, label: Datenschutz, file: src/datenschutz.md, fields: *seitenfelder }

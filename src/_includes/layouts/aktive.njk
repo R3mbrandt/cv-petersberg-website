@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+---
+{#- Seite „Für Aktive“: Einmarschplan (src/_data/einmarschplan.yaml) + Seitentext aus src/aktive.md #}
+<header class="page-hero">
+  <div class="container">
+    {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+  </div>
+</header>
+<div class="container section">
+  {% include "partials/einmarschplan.njk" %}
+  <div class="prose emp-nachsatz">
+    {{ content | safe }}
+  </div>
+</div>

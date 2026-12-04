@@ -688,3 +688,81 @@ a.feature-media:hover img { transform: scale(1.03); }
 @media (max-width: 52rem) {
   .main-nav .nav-home { display: block; }
 }
+
+/* ---------- Einmarschplan (Für Aktive) ---------- */
+.emp { max-width: 52rem; }
+.emp-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.emp-kopf h2 { margin: 0; font-size: var(--step-2); }
+.emp-stand { color: var(--text-muted); font-size: .9rem; margin: 0; }
+.emp-werkzeuge { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 1.5rem 0 1rem; }
+.emp-werkzeuge .btn { padding-block: .55rem; }
+.emp-filter { display: grid; gap: .3rem; font-weight: 700; font-size: .9rem; flex: 1 1 14rem; max-width: 22rem; }
+.emp-filter select {
+  font: inherit; font-weight: 400; font-size: 1rem; padding: .6rem .8rem; border-radius: .6rem;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.emp-legende { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .85rem; color: var(--text-muted); }
+.emp-legende li { display: inline-flex; align-items: center; gap: .4rem; }
+.emp-leer { padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--bg-tint); }
+.emp-tag { margin-top: 1.75rem; }
+.emp-datum { font-size: var(--step-0); margin: 0 0 .6rem; padding-bottom: .4rem; border-bottom: 2px solid var(--primary); }
+.emp-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.emp-eintrag {
+  display: grid; grid-template-columns: 4.6rem 1fr; gap: .9rem; padding: .85rem 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.emp-eintrag--eigen { border-left: 4px solid var(--primary); }
+.emp-zeit { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.15; }
+.emp-zeit small { display: block; font-family: var(--font-body, inherit); font-weight: 600; font-size: .75rem; color: var(--text-muted); }
+.emp-titel { margin: 0 0 .2rem; font-size: var(--step-0); line-height: 1.3; }
+.emp-meta { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: 0; color: var(--text-muted); font-size: .88rem; }
+.emp-hinweis { margin: .3rem 0 0; font-size: .88rem; }
+.emp-offen { font-style: italic; color: var(--text-muted); }
+.emp-marke {
+  display: inline-block; vertical-align: middle; font-size: .65rem; font-weight: 800; letter-spacing: .08em;
+  padding: .1rem .4rem; border-radius: .3rem; background: var(--primary); color: #fff;
+}
+.emp-gruppen { list-style: none; padding: 0; margin: .55rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.emp-chip {
+  display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; line-height: 1.2;
+  padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-tint);
+}
+.emp-rolle { font-weight: 800; font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; }
+.emp-chip--tanz { background: var(--primary-soft); border-color: color-mix(in oklab, var(--primary) 40%, transparent); }
+.emp-chip--tanz .emp-rolle { color: var(--primary); }
+.emp-chip--sonderdienst { border-style: solid; border-color: var(--text-muted); background: transparent; }
+.emp-chip--freiwillig { border-style: dashed; background: transparent; }
+:root[data-theme="dark"] .emp-chip--tanz .emp-rolle { color: var(--accent); }
+/* Gruppe gewählt: eigene Gruppe hervorheben, übrige zurücknehmen */
+.emp[data-auswahl] .emp-gruppen .emp-chip:not(.is-meine) { opacity: .45; }
+.emp-chip.is-meine { outline: 2px solid var(--primary); outline-offset: 1px; font-weight: 700; opacity: 1; }
+.emp-nachsatz { margin-top: 3rem; }
+@media (max-width: 30rem) {
+  .emp-eintrag { grid-template-columns: 1fr; gap: .25rem; }
+  .emp-zeit small { display: inline; margin-left: .25rem; }
+}
+@media print {
+  @page { margin: 12mm 10mm; }
+  .emp-werkzeuge, .emp-nachsatz, .page-hero .lead, .page-hero .kicker { display: none !important; }
+  .page-hero { padding: 0 !important; }
+  .page-hero h1 { font-size: 14pt; margin: 0; }
+  .section { padding-block: 0 !important; }
+  .emp { max-width: none; font-size: 8.5pt; }
+  .emp-kopf h2 { font-size: 12pt; }
+  .emp-legende { margin-bottom: .4rem; font-size: 7.5pt; gap: .2rem .8rem; }
+  .emp-tag { margin-top: .5rem; }
+  .emp-datum { font-size: 9.5pt; margin-bottom: .2rem; padding-bottom: .1rem; border-bottom-width: 1px; break-after: avoid; }
+  .emp-liste { gap: 0; }
+  .emp-eintrag { grid-template-columns: 3rem 1fr; gap: .5rem; padding: .2rem .3rem; border: 0; border-bottom: 1px solid #bbb; border-radius: 0; break-inside: avoid; }
+  .emp-eintrag--eigen { border-left: 3px solid #000; }
+  .emp-zeit { font-size: 9pt; }
+  .emp-zeit small { display: inline; font-size: 7pt; margin-left: .15rem; }
+  .emp-titel { font-size: 9.5pt; margin: 0; display: inline; }
+  .emp-meta { display: inline-flex; margin-left: .6rem; font-size: 8pt; gap: 0 .6rem; color: #333; }
+  .emp-hinweis { font-size: 8pt; margin: 0; }
+  .emp-gruppen { margin-top: .15rem; gap: .15rem; }
+  .emp-chip { border: 1px solid #777; background: none !important; font-size: 7pt; padding: 0 .3rem; opacity: 1 !important; outline: 0; }
+  .emp-chip.is-meine { border: 1.5px solid #000; font-weight: 700; }
+  .emp-marke { border: 1px solid #000; color: #000; background: none; font-size: 6.5pt; }
+}
+
