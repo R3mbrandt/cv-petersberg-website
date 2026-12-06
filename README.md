@@ -151,16 +151,7 @@ Alle Inhalte von cv-petersberg.de wurden übernommen:
   (waren schon auf der alten Seite nicht mehr erreichbar) wurden nicht übernommen;
   ihre Adressen leiten auf das jeweilige Jahresarchiv weiter.
 
-## Offene Punkte (vor dem Livegang prüfen)
+## Offene Punkte
 
-Alle Stellen sind im Code mit `TODO` markiert (`grep -rn TODO src`):
-
-- **Datenschutz:** Auftragsverarbeitungsvertrag mit OVH im Kundencenter abschließen; prüfen, ob das
-  CDN aktiv ist (sonst den CDN-Absatz streichen). Optional die genaue Speicherdauer der Logfiles
-  beim OVH-Support erfragen und im Abschnitt „Server-Logfiles“ eintragen
-- **E-Mail-Adressen einrichten** (OVH-Kundencenter → *E-Mails*): `kontakt@`, `einmarsch@` und
-  `vorstand@cv-petersberg.de` – auf der Website sind sie bereits eingetragen (`src/_data/site.yaml`)
-  und gegen Adress-Sammler geschützt (im HTML verschlüsselt, siehe `eleventy.config.js`)
-- Nach der **Prinzenkürung** die neue Prinzenmannschaft in `kampagne.yaml` eintragen und die
-  bisherige in `exprinzen.yaml` oben ergänzen
-- **Redaktionssystem:** Login einrichten (siehe „Redaktionssystem einrichten“)
+Die Website ist seit dem 14.11.2026 live. Den aktuellen Stand, alle Entscheidungen und die
+offenen Punkte fasst `CLAUDE.md` zusammen.
