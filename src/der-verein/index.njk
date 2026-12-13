@@ -22,11 +22,30 @@ breit: true
 
 <section class="section-sm" aria-labelledby="vorstand">
   <h2 id="vorstand">Vorstand</h2>
-  {% if vorstand.bild %}<a class="zoom board-photo" href="{{ vorstand.bild }}" data-lightbox="vorstand" data-caption="Vorstand des CVP" aria-label="Vorstandsfoto vergrößern"><img src="{{ vorstand.bild }}" alt="Vorstand des Carnevalvereins Petersberg" loading="lazy" decoding="async"></a>{% endif %}
+  {% set vorsitz = null %}
+  {% for p in vorstand.mitglieder %}
+    {% if vorstand.bild and p.portrait and p.funktion in ["1. Vorsitzende", "1. Vorsitzender"] %}
+      {% set vorsitz = p %}
+    {% endif %}
+  {% endfor %}
+  {% if vorstand.bild %}
+  <div class="board-feature">
+    <a class="zoom board-photo" href="{{ vorstand.bild }}" data-lightbox="vorstand" data-caption="Vorstand des CVP" aria-label="Vorstandsfoto vergrößern">
+      <img src="{{ vorstand.bild }}" alt="Vorstand des Carnevalvereins Petersberg" loading="lazy" decoding="async">
+    </a>
+    {% if vorsitz %}
+    <a class="profile-photo" href="{{ vorsitz.portrait }}" data-lightbox="vorstand" data-caption="{{ vorsitz.name | escape }} – {{ vorsitz.funktion | escape }}" aria-label="Porträt von {{ vorsitz.name | escape }} vergrößern">
+      <img src="{{ vorsitz.portrait | thumb }}" alt="" loading="lazy" decoding="async">
+      <span><strong>{{ vorsitz.name | escape }}</strong>{{ vorsitz.funktion | escape }}</span>
+    </a>
+    {% endif %}
+  </div>
+  {% endif %}
   <ul class="people">
     {% for p in vorstand.mitglieder %}
-    <li{% if p.portrait %} class="with-portrait"{% endif %}>
-      {% if p.portrait %}<a class="zoom" href="{{ p.portrait }}" data-lightbox="vorstand" data-caption="{{ p.name | escape }} – {{ p.funktion | escape }}" aria-label="Porträt von {{ p.name | escape }} vergrößern"><img src="{{ p.portrait | thumb }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+    {% set eigenesFoto = p.portrait and p != vorsitz %}
+    <li{% if eigenesFoto %} class="with-portrait"{% endif %}>
+      {% if eigenesFoto %}<a class="zoom" href="{{ p.portrait }}" data-lightbox="vorstand" data-caption="{{ p.name | escape }} – {{ p.funktion | escape }}" aria-label="Porträt von {{ p.name | escape }} vergrößern"><img src="{{ p.portrait | thumb }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
       <span class="people-role">{{ p.funktion }}</span><strong>{{ p.name }}</strong></li>
     {% endfor %}
   </ul>

@@ -408,7 +408,7 @@ main:focus { outline: none; }
 .group-card { container-type: inline-size; position: relative; }
 .group-anchor { position: absolute; top: 0; scroll-margin-top: 6rem; }
 /* Das kleine Foto sitzt auf der Bildkante und lässt den Text darunter wieder über die volle Breite laufen. */
-.group-card:has(.profile-photo) .zoom::after { left: .65rem; right: auto; }
+:is(.group-card, .board-feature):has(.profile-photo) .zoom::after { left: .65rem; right: auto; }
 .profile-photo {
   float: right; position: relative; z-index: 1;
   width: min(34cqi, 8.5rem); margin: calc(-1rem - min(15cqi, 3.75rem)) 0 .6rem .9rem;
@@ -420,8 +420,17 @@ main:focus { outline: none; }
 .profile-photo:hover, .profile-photo:focus-visible { transform: rotate(0) scale(1.05); color: #173660; }
 .profile-photo span { display: block; text-align: center; font-size: .73rem; font-weight: 700; line-height: 1.5; padding-top: .12rem; overflow-wrap: anywhere; }
 .group-card .profile-photo img { aspect-ratio: auto; border-radius: .25rem; }
-.board-photo { margin-block: 1rem 1.5rem; border-radius: var(--radius); }
-.board-photo img { width: 100%; }
+.board-feature { display: grid; margin-block: 1rem 1.5rem; }
+.board-photo { border-radius: var(--radius); }
+.board-photo img, .board-feature .profile-photo img { width: 100%; }
+.board-feature .profile-photo {
+  justify-self: end; width: clamp(7rem, 32%, 15rem);
+  margin: max(-8rem, -16%) 4% 0 0;
+  padding: clamp(.25rem, .55vw, .45rem);
+}
+.board-feature .profile-photo img { border-radius: .25rem; }
+.board-feature .profile-photo span { font-size: clamp(.69rem, 1.25vw, .9rem); line-height: 1.3; padding-block: .3em .1em; }
+.board-feature .profile-photo strong { display: block; font-size: 1.12em; }
 .people li.with-portrait { grid-column: 1 / -1; grid-template-columns: min(42%, 15rem) 1fr; column-gap: 1rem; }
 .with-portrait .zoom { grid-row: 1 / 3; align-self: center; border-radius: .6rem; }
 .with-portrait .people-role { align-self: end; overflow-wrap: anywhere; }
