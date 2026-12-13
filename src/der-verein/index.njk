@@ -22,10 +22,12 @@ breit: true
 
 <section class="section-sm" aria-labelledby="vorstand">
   <h2 id="vorstand">Vorstand</h2>
-  {% if vorstand.bild %}<img class="wide-image" src="{{ vorstand.bild }}" alt="Der Vorstand des Carnevalverein Petersberg" loading="lazy" decoding="async">{% endif %}
+  {% if vorstand.bild %}<a class="zoom board-photo" href="{{ vorstand.bild }}" data-lightbox="vorstand" data-caption="Vorstand des CVP" aria-label="Vorstandsfoto vergrößern"><img src="{{ vorstand.bild }}" alt="Vorstand des Carnevalvereins Petersberg" loading="lazy" decoding="async"></a>{% endif %}
   <ul class="people">
     {% for p in vorstand.mitglieder %}
-    <li><span class="people-role">{{ p.funktion }}</span><strong>{{ p.name }}</strong></li>
+    <li{% if p.portrait %} class="with-portrait"{% endif %}>
+      {% if p.portrait %}<a class="zoom" href="{{ p.portrait }}" data-lightbox="vorstand" data-caption="{{ p.name | escape }} – {{ p.funktion | escape }}" aria-label="Porträt von {{ p.name | escape }} vergrößern"><img src="{{ p.portrait | thumb }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+      <span class="people-role">{{ p.funktion }}</span><strong>{{ p.name }}</strong></li>
     {% endfor %}
   </ul>
   <p>Den Vorstand erreichst du unter <a href="mailto:{{ site.kontakt.vorstand }}">{{ site.kontakt.vorstand }}</a>.</p>

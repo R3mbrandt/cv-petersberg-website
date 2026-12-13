@@ -9,7 +9,9 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2024/10/CVP-11_Elferrat-scaled.jpg
+  bild: /uploads/2026/12/CVP-17-2025_Elferrat.webp
+  leitungsbild: /uploads/2026/12/CVP-19-2025_Markus-Irina.webp
+  leitungsbildtext: Markus Gutberlet und Irina Aschenbrücker
 - name: Ratsfrauen
   id: ratsfrauen
   kategorie: Aktivengruppe
@@ -21,19 +23,24 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2024/10/CVP-10_Ratsfrauen-scaled.jpg
-- name: Kinder-Jugend-Elferrat
-  id: kinder-jugend-elferrat
+  bild: /uploads/2026/12/CVP-18-2025_Ratsfrauen.webp
+  leitungsbild: /uploads/2026/12/CVP-19-2025_Markus-Irina.webp
+  leitungsbildtext: Markus Gutberlet und Irina Aschenbrücker
+- name: Kinderelferrat
+  id: kinderelferrat
   kategorie: Aktivengruppe
   art: Nachwuchs
-  leitung: ''
-  text: ''
-  alter: ''
-  trainer: ''
-  training: ''
-  ort: ''
-  email: ''
-  bild: /uploads/2025/01/CVP-13-2024_Kinder-Jugend-Elferrat-scaled.jpg
+  bild: /uploads/2026/12/CVP-15-2026_Kinder-Elferrat.webp
+- name: Jugendelferrat
+  id: jugendelferrat
+  kategorie: Aktivengruppe
+  art: Nachwuchs
+  bild: /uploads/2026/12/CVP-16-2026_Jugendelferrat.webp
+- name: Fahnenträger
+  id: fahnentraeger
+  kategorie: Aktivengruppe
+  art: Aktivengruppe
+  bild: /uploads/2026/12/CVP-00-2025_Fahnentraeger.webp
 - name: Green Diamonds
   id: green-diamonds
   kategorie: Tanzgarde
@@ -45,7 +52,8 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-09-2024_Green-Diamonds-scaled.jpg
+  bild: /uploads/2026/12/CVP-09-2026_Green-Diamonds.webp
+  trainerbild: /uploads/2026/12/CVP-10-2026_Green-Diamonds-Trainerinnen.webp
 - name: Shotzz
   id: shotzz
   kategorie: Tanzgarde
@@ -57,7 +65,8 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-11-2024_Shotzz-scaled.jpg
+  bild: /uploads/2026/12/CVP-11-2026_Shotzz.webp
+  trainerbild: /uploads/2026/12/CVP-12-2026_Shotzz-Trainerinnen.webp
 - name: Tanzmariechen Angelina
   id: tanzmariechen
   kategorie: Tanzgarde
@@ -69,7 +78,9 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-12-2023_Angelina-scaled.jpg
+  bild: /uploads/2026/12/CVP-13-2025_Angelina.webp
+  trainerbild: /uploads/2026/12/CVP-14-2025_Angelina-Trainerinnen.webp
+  zweitbild: /uploads/2026/12/CVP-13a-2025_Angelina.webp
 - name: Blue Babes
   id: blue-babes
   kategorie: Tanzgarde
@@ -81,7 +92,8 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-07-2024_Blue-Babes-scaled.jpg
+  bild: /uploads/2026/12/CVP-07-2026_Blue-Babes.webp
+  trainerbild: /uploads/2026/12/CVP-08-2025_Blue-Babes-Trainerinnen.webp
 - name: Little Blue Babes
   id: little-blue-babes
   kategorie: Tanzgarde
@@ -93,7 +105,8 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-05-2024_Little-Blue-Babes-scaled.jpg
+  bild: /uploads/2026/12/CVP-05-2026_Little-Blue-Babes.webp
+  trainerbild: /uploads/2026/12/CVP-06-2026_Little-Blue-Babes-Trainerinnen.webp
 - name: Crazy Kids
   id: crazy-kids
   kategorie: Tanzgarde
@@ -105,7 +118,8 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-03-2024_Crazy-Kids-scaled.jpg
+  bild: /uploads/2026/12/CVP-03-2026_Crazy-Kids.webp
+  trainerbild: /uploads/2026/12/CVP-04-2026_Crazy-Kids-Trainerinnen.webp
 - name: Tanzmäuse
   id: tanzmaeuse
   kategorie: Tanzgarde
@@ -117,4 +131,5 @@
   training: ''
   ort: ''
   email: ''
-  bild: /uploads/2025/01/CVP-01-2024_Tanzmaeuse-scaled.jpg
+  bild: /uploads/2026/12/CVP-01-2026_Tanzmaeuse.webp
+  trainerbild: /uploads/2026/12/CVP-02-2025_Tanzmaeuse-Trainerinnen.webp

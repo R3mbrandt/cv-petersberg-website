@@ -5,12 +5,19 @@ kicker: Aktivengruppen & Tanzgarden
 description: Der Carnevalverein Petersberg setzt sich aus seinen Aktivengruppen und Tanzgarden zusammen.
 breit: true
 ---
+{% macro zusatzfoto(foto, titel, beschreibung) %}
+  <a class="profile-photo" href="{{ foto }}" data-lightbox="gruppen" data-caption="{{ beschreibung | escape }}" aria-label="{{ beschreibung | escape }} vergrößern">
+    <img src="{{ foto | thumb }}" alt="" loading="lazy" decoding="async">
+    <span>{{ titel | escape }}</span>
+  </a>
+{% endmacro %}
 {% for kat in ["Aktivengruppe", "Tanzgarde"] %}
 <h2 class="group-heading">{{ "Aktivengruppen" if kat == "Aktivengruppe" else "Tanzgarden" }}</h2>
 <ul class="group-grid" role="list">
   {% for g in gruppen %}{% if g.kategorie == kat %}
   <li class="group-card" id="{{ g.id }}">
     {% if g.bild %}{% set breite = g.bild | bildBreite %}{% if breite >= 700 %}<a class="zoom" href="{{ g.bild }}" data-lightbox="gruppen" data-caption="{{ g.name }}{% if g.art and (g.art not in g.name) %} – {{ g.art }}{% endif %}" aria-label="Foto {{ g.name }} vergrößern"><img src="{{ g.bild | thumb }}" alt="{{ g.name }}" loading="lazy" decoding="async" width="480" height="320"></a>{% else %}<img src="{{ g.bild | thumb }}" alt="{{ g.name }}" loading="lazy" decoding="async" width="480" height="320">{% endif %}{% else %}<div class="group-placeholder" aria-hidden="true">{{ g.name | first }}</div>{% endif %}
+    {% if g.id == "kinderelferrat" %}<span class="group-anchor" id="kinder-jugend-elferrat"></span>{% endif %}
     <div class="group-body">
       <p class="event-cat">{{ g.art }}</p>
       <h3>{{ g.name }}</h3>
@@ -26,6 +33,13 @@ breit: true
       </dl>
       {%- endif %}
     </div>
+    {% if g.trainerbild or g.leitungsbild or g.zweitbild %}
+    <div class="profile-photos">
+      {% if g.zweitbild %}{{ zusatzfoto(g.zweitbild, "Weiteres Foto", g.name) }}{% endif %}
+      {% if g.trainerbild %}{{ zusatzfoto(g.trainerbild, "Trainerteam", "Trainerteam – " + g.name) }}{% endif %}
+      {% if g.leitungsbild %}{{ zusatzfoto(g.leitungsbild, g.leitungsbildtext or "Leitung", g.leitungsbildtext or g.leitung or g.name) }}{% endif %}
+    </div>
+    {% endif %}
   </li>
   {% endif %}{% endfor %}
 </ul>

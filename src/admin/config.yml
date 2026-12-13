@@ -40,7 +40,7 @@ collections:
             widget: select
             multiple: true
             required: false
-            options: [{ label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Kinder-Jugend-Elferrat", value: kinder-jugend-elferrat }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen Angelina", value: tanzmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }]
+            options: [{ label: "Elferrat", value: elferrat }, { label: "Ratsfrauen", value: ratsfrauen }, { label: "Kinderelferrat", value: kinderelferrat }, { label: "Jugendelferrat", value: jugendelferrat }, { label: "Fahnenträger", value: fahnentraeger }, { label: "Green Diamonds", value: green-diamonds }, { label: "Shotzz", value: shotzz }, { label: "Tanzmariechen Angelina", value: tanzmariechen }, { label: "Blue Babes", value: blue-babes }, { label: "Little Blue Babes", value: little-blue-babes }, { label: "Crazy Kids", value: crazy-kids }, { label: "Tanzmäuse", value: tanzmaeuse }]
             hint: "Erscheinen im Block „Unsere Garden & Gruppen“. Leer = alle Gruppen. Neue Gruppe? Dann muss sie hier in der Auswahl ergänzt werden (src/admin/config.yml)."
           - name: aufruf
             label: Aufruf unten
@@ -176,6 +176,10 @@ collections:
               - { name: ort, label: Trainingsort, widget: string, required: false, hint: "z. B. Propsteihaus Petersberg" }
               - { name: email, label: "E-Mail (Kontakt zur Gruppe)", widget: string, required: false }
               - { name: bild, label: Foto, widget: image, required: false }
+              - { name: trainerbild, label: Foto des Trainerteams, widget: image, required: false }
+              - { name: leitungsbild, label: Foto der Leitung, widget: image, required: false }
+              - { name: leitungsbildtext, label: Personen auf dem Leitungsfoto, widget: string, required: false }
+              - { name: zweitbild, label: Zweites Gruppenfoto, widget: image, required: false }
       - name: vorstand
         label: Vorstand
         file: src/_data/vorstand.yaml
@@ -188,6 +192,7 @@ collections:
             fields:
               - { name: funktion, label: Funktion, widget: string }
               - { name: name, label: Name, widget: string }
+              - { name: portrait, label: Porträt, widget: image, required: false }
           - { name: festausschuss, label: Mitglieder des Festausschusses, widget: string }
           - { name: bild, label: Vorstandsfoto, widget: image, required: false }
       - name: chronik
