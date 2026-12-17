@@ -46,6 +46,17 @@ jobs:
       - run: npm run build
       - name: Website prüfen (Links, Weiterleitungen, Kalender)
         run: npm test
+      - name: lftp aus Ubuntu-Paketquellen installieren
+        shell: bash
+        run: |
+          # Zusätzliche Paketquellen des Runners können unabhängig von Ubuntu ausfallen.
+          apt_options=(
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources
+            -o Dir::Etc::sourceparts=-
+            -o Acquire::Retries=3
+          )
+          sudo apt-get "${apt_options[@]}" update -qq --error-on=any
+          sudo apt-get "${apt_options[@]}" install -y --no-install-recommends lftp
       - name: Upload zu OVH per SFTP
         env:
           SERVER: ${{ secrets.FTP_SERVER }}
@@ -55,7 +66,6 @@ jobs:
           ZIEL: ${{ vars.FTP_ZIELORDNER }}
           PORT: ${{ vars.FTP_PORT || '22' }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
           ZIEL="${ZIEL%/}"; ZIEL="${ZIEL:-.}"
 
           # Serverschlüssel: ist das Secret FTP_HOSTKEY gesetzt, wird nur dieser Server akzeptiert.
