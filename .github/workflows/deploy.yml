@@ -1,5 +1,5 @@
-# Baut die Website bei jeder Änderung (auch aus dem Redaktionssystem) und
-# veröffentlicht sie – täglich nachts zusätzlich, damit vergangene Termine verschwinden.
+# Baut die Website bei jeder Änderung (auch aus dem Redaktionssystem) und täglich.
+# Nur geänderte Ergebnisse werden pro Ziel veröffentlicht, z. B. nach einem Termin.
 #
 # Ziel 1 – OVH-Webhosting (cv-petersberg.de):
 #   läuft, sobald unter Settings → Secrets and variables → Actions
@@ -46,7 +46,12 @@ jobs:
       - run: npm run build
       - name: Website prüfen (Links, Weiterleitungen, Kalender)
         run: npm test
+      - run: node --test scripts/stand.test.mjs
+      - name: Mit OVH vergleichen
+        id: stand
+        run: node scripts/stand.mjs https://cv-petersberg.de/
       - name: lftp aus Ubuntu-Paketquellen installieren
+        if: steps.stand.outputs.upload == 'true'
         shell: bash
         run: |
           # Zusätzliche Paketquellen des Runners können unabhängig von Ubuntu ausfallen.
@@ -58,6 +63,7 @@ jobs:
           sudo apt-get "${apt_options[@]}" update -qq --error-on=any
           sudo apt-get "${apt_options[@]}" install -y --no-install-recommends lftp
       - name: Upload zu OVH per SFTP
+        if: steps.stand.outputs.upload == 'true'
         env:
           SERVER: ${{ secrets.FTP_SERVER }}
           BENUTZER: ${{ secrets.FTP_BENUTZER }}
@@ -110,10 +116,18 @@ jobs:
             echo "::error::Zielordner '$ZIEL' enthält fremde Dateien und keine Kennzeichendatei .cvp-website – Upload abgebrochen."; exit 1
           fi
 
-          verbinden "mirror --reverse --delete --parallel=4 --exclude-glob .ftp-deploy-sync-state.json _site/ '$ZIEL/'"
+          # Erst nach erfolgreichem Abgleich den neuen Stand bestätigen.
+          # Bei einem Abbruch fehlt die Datei, der nächste Lauf versucht es erneut.
+          if grep -qx 'cvp-stand\.txt' inhalt.txt; then
+            verbinden "set cmd:fail-exit yes; rm '$ZIEL/cvp-stand.txt'"
+          fi
+          verbinden "set cmd:fail-exit yes; mirror --reverse --delete --parallel=4 --exclude-glob .ftp-deploy-sync-state.json _site/ '$ZIEL/'"
+          verbinden "set cmd:fail-exit yes; put cvp-stand.txt -o '$ZIEL/cvp-stand.txt'"
           echo "Upload abgeschlossen: $(find _site -type f | wc -l) Dateien."
 
   pages-build:
+    outputs:
+      upload: ${{ steps.stand.outputs.upload }}
     if: vars.GITHUB_PAGES != 'false'
     runs-on: ubuntu-latest
     steps:
@@ -133,12 +147,21 @@ jobs:
       - run: npm test
         env:
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      - name: Mit GitHub Pages vergleichen
+        id: stand
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/stand.mjs "$BASE_URL"
+      - if: steps.stand.outputs.upload == 'true'
+        run: mv cvp-stand.txt _site/
+      - if: steps.stand.outputs.upload == 'true'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
 
   pages-deploy:
     needs: pages-build
+    if: needs.pages-build.outputs.upload == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
