@@ -151,30 +151,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const tage = [...plan.querySelectorAll("[data-emp-tag]")];
     const vergangenKnopf = plan.querySelector("[data-emp-vergangene]");
     const druckKnopf = plan.querySelector("[data-emp-drucken]");
+    const ergebnis = plan.querySelector("[data-emp-ergebnis]");
     const leer = plan.querySelector("[data-emp-leer]");
     let zeigeVergangene = false;
     const istVergangen = (tag) => tag.dataset.datum < heute();
 
     const anwenden = () => {
       const gruppe = auswahl.value;
-      plan.toggleAttribute("data-auswahl", !!gruppe);
       let sichtbar = 0, vergangen = 0;
       tage.forEach((tag) => {
         let treffer = 0;
         tag.querySelectorAll("[data-emp-eintrag]").forEach((e) => {
-          const chip = gruppe && e.querySelector(`[data-gruppe="${CSS.escape(gruppe)}"]`);
-          e.querySelectorAll(".is-meine").forEach((c) => c.classList.remove("is-meine"));
-          if (chip) chip.classList.add("is-meine");
-          const passt = !gruppe || !!chip || e.hasAttribute("data-emp-alle");
+          const mitglied = gruppe && e.querySelector(`[data-gruppe="${CSS.escape(gruppe)}"]`);
+          e.querySelectorAll("[data-gruppe]").forEach((g) => {
+            g.classList.toggle("is-meine", g === mitglied);
+          });
+          const status = mitglied ? mitglied.dataset.rolle : "gesamt";
+          e.querySelectorAll("[data-emp-status]").forEach((anzeige) => {
+            anzeige.hidden = anzeige.dataset.empStatus !== status;
+          });
+          const passt = !gruppe || !!mitglied || e.hasAttribute("data-emp-alle");
           e.hidden = !passt;
           if (passt) treffer++;
         });
         const alt = istVergangen(tag);
         if (alt && treffer) vergangen++;
         tag.hidden = !treffer || (alt && !zeigeVergangene);
-        if (!tag.hidden) sichtbar++;
+        if (!tag.hidden) sichtbar += treffer;
       });
       leer.hidden = sichtbar > 0;
+      const gruppenname = auswahl.selectedOptions[0].textContent.trim();
+      ergebnis.textContent = `${sichtbar} ${sichtbar === 1 ? "Termin" : "Termine"} · ${gruppenname}`;
       vergangenKnopf.hidden = !vergangen || zeigeVergangene;
       vergangenKnopf.textContent = `Vergangene Einmärsche anzeigen (${vergangen})`;
     };
@@ -189,8 +196,19 @@ document.addEventListener("DOMContentLoaded", () => {
       anwenden();
     });
     vergangenKnopf.addEventListener("click", () => { zeigeVergangene = true; anwenden(); });
-    druckKnopf.hidden = false;
     druckKnopf.addEventListener("click", () => window.print());
+
+    // Beim Drucken sind die Details aller sichtbaren Termine enthalten.
+    let vorDruckGeschlossen = [];
+    window.addEventListener("beforeprint", () => {
+      vorDruckGeschlossen = [...plan.querySelectorAll("[data-emp-tag]:not([hidden]) details:not([hidden]):not([open])")];
+      vorDruckGeschlossen.forEach((e) => { e.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      vorDruckGeschlossen.forEach((e) => { e.open = false; });
+      vorDruckGeschlossen = [];
+    });
+    plan.querySelector("[data-emp-werkzeuge]").hidden = false;
     anwenden();
   }
 

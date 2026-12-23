@@ -91,6 +91,17 @@ export default function (eleventyConfig) {
     String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n")
   );
 
+  // Bei mehreren Rollen einer Gruppe gilt wie bisher die speziellere Rolle.
+  eleventyConfig.addFilter("einmarschRollen", (termin, gruppen = []) => {
+    const rollen = { dabei: [], tanz: [], sonderdienst: [], freiwillig: [] };
+    for (const gruppe of gruppen) {
+      const rolle = ["tanz", "sonderdienst", "freiwillig", "dabei"]
+        .find((name) => (termin[name] || []).includes(gruppe.id));
+      if (rolle) rollen[rolle].push(gruppe);
+    }
+    return rollen;
+  });
+
   /** Termine sortiert; mit "kommend" nur solche ab heute (Stand: Build). */
   eleventyConfig.addFilter("termineSortiert", (list = [], modus = "alle") => {
     // "Heute" in deutscher Zeit – wie im Browser (main.js); Termine gelten bis Tagesende

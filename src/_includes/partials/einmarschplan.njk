@@ -1,15 +1,22 @@
-{#- Einmarschplan aus src/_data/einmarschplan.yaml. Filter, Ausblenden vergangener Tage
-    und Drucken übernimmt main.js; ohne JavaScript ist der ganze Plan sichtbar. #}
+{#- Einmarschplan aus src/_data/einmarschplan.yaml. Ohne JavaScript ist der ganze Plan sichtbar. #}
 {%- set ep = einmarschplan %}
-{%- set ROLLEN = { tanz: "Tanz", sonderdienst: "Sonderdienstplan", freiwillig: "freiwillig" } %}
+{%- set ROLLEN = { dabei: "Dabei", tanz: "Tanz", sonderdienst: "Sonderdienstplan", freiwillig: "Freiwillig" } %}
 {%- macro offen(wert, text="wird bekanntgegeben") %}{% if wert == "offen" %}<span class="emp-offen">{{ text }}</span>{% else %}{{ wert }}{% endif %}{% endmacro %}
+{%- macro haken() %}<svg class="emp-haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dabei"><title>Dabei</title><path d="m5 12 4 4L19 6"/></svg>{% endmacro %}
 <section class="emp" id="einmarschplan" data-emp>
-  <div class="emp-kopf">
-    <h2>{{ ep.titel }}</h2>
-    {% if ep.stand %}<p class="emp-stand">Stand: {{ ep.stand | datum("short") }}</p>{% endif %}
-  </div>
+  <header class="emp-kopf">
+    <div>
+      {% if ep.titel and ep.titel.startsWith("Einmarschplan ") %}
+      <h1>Einmarschplan</h1>
+      <p class="emp-kampagne">{{ ep.titel.replace("Einmarschplan ", "") }}</p>
+      {% else %}
+      <h1>{{ ep.titel or "Einmarschplan" }}</h1>
+      {% endif %}
+    </div>
+    {% if ep.stand %}<p class="emp-stand">Stand {{ ep.stand | datum("short") }}</p>{% endif %}
+  </header>
 
-  <div class="emp-werkzeuge">
+  <div class="emp-werkzeuge" data-emp-werkzeuge hidden>
     <label class="emp-filter">
       <span>Meine Gruppe</span>
       <select data-emp-gruppe>
@@ -19,57 +26,69 @@
         {%- endfor %}
       </select>
     </label>
-    <button type="button" class="btn btn-ghost" data-emp-vergangene hidden>Vergangene Einmärsche anzeigen</button>
-    <button type="button" class="btn btn-ghost" data-emp-drucken hidden>Plan drucken</button>
+    <button type="button" class="emp-button emp-drucken" data-emp-drucken title="Plan drucken" aria-label="Plan drucken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7zM18 11h1"/></svg>
+      <span>Drucken</span>
+    </button>
+    <button type="button" class="emp-button emp-vergangene" data-emp-vergangene hidden>Vergangene Einmärsche anzeigen</button>
   </div>
-
-  <ul class="emp-legende" aria-label="Legende">
-    <li><span class="emp-chip">Gruppe</span> ist dabei</li>
-    <li><span class="emp-chip emp-chip--tanz">Gruppe <span class="emp-rolle">Tanz</span></span> tanzt</li>
-    <li><span class="emp-chip emp-chip--sonderdienst">Gruppe <span class="emp-rolle">Sonderdienstplan</span></span> siehe Sonderdienstplan</li>
-    <li><span class="emp-chip emp-chip--freiwillig">Gruppe <span class="emp-rolle">freiwillig</span></span> wer möchte</li>
-    <li><span class="emp-marke">CVP</span> eigene Veranstaltung</li>
-  </ul>
-
+  <p class="emp-ergebnis" data-emp-ergebnis aria-live="polite">{{ ep.termine | length }} Termine · Alle Gruppen</p>
   <p class="emp-leer" data-emp-leer hidden>Für diese Gruppe stehen keine weiteren Einmärsche im Plan.</p>
 
   {%- for datum, liste in ep.termine | groupby("datum") %}
   <section class="emp-tag" data-emp-tag data-datum="{{ datum }}">
-    <h3 class="emp-datum"><time datetime="{{ datum }}">{{ datum | datum }}</time></h3>
-    <ol class="emp-liste">
+    <h2 class="emp-datum"><time datetime="{{ datum }}">{{ datum | datum }}</time></h2>
+    <div class="emp-liste">
       {%- for t in liste %}
-      {%- set hatGruppen = (t.dabei or t.tanz or t.sonderdienst or t.freiwillig) %}
-      <li class="emp-eintrag{% if t.eigen %} emp-eintrag--eigen{% endif %}" data-emp-eintrag{% if not hatGruppen %} data-emp-alle{% endif %}>
-        <p class="emp-zeit">
-          {%- if t.treffen == "offen" %}<span class="emp-offen">Zeit folgt</span>
-          {%- elif t.treffen and ":" in t.treffen %}{{ t.treffen }}<small>Uhr</small>
-          {%- elif t.treffen %}<small>{{ t.treffen }}</small>
-          {%- else %}<small>–</small>{% endif -%}
-        </p>
-        <div class="emp-inhalt">
-          <h4 class="emp-titel">{{ t.titel }}{% if t.eigen %} <span class="emp-marke">CVP</span>{% endif %}</h4>
-          <p class="emp-meta">
-            {%- if t.treffpunkt %}<span>Treffpunkt: {{ t.treffpunkt }}</span>{% endif %}
-            {%- if t.fahrt %}<span>{% if t.fahrt == "offen" %}Fahrt: <span class="emp-offen">wird bekanntgegeben</span>{% else %}{{ t.fahrt }}{% endif %}</span>{% endif %}
-            {%- if t.praesident %}<span>Präsident: {{ offen(t.praesident) }}</span>{% endif -%}
-          </p>
-          {% if t.hinweis %}<p class="emp-hinweis">{{ t.hinweis }}</p>{% endif %}
-          {%- if hatGruppen %}
-          <ul class="emp-gruppen">
-            {%- for g in ep.gruppen %}
-            {%- set rolle = "tanz" if g.id in (t.tanz or []) else ("sonderdienst" if g.id in (t.sonderdienst or []) else ("freiwillig" if g.id in (t.freiwillig or []) else ("dabei" if g.id in (t.dabei or []) else ""))) %}
-            {%- if rolle %}
-            <li class="emp-chip{% if rolle != 'dabei' %} emp-chip--{{ rolle }}{% endif %}" data-gruppe="{{ g.id }}">{{ g.name }}{% if ROLLEN[rolle] %} <span class="emp-rolle">{{ ROLLEN[rolle] }}</span>{% endif %}</li>
+      {%- set rollen = t | einmarschRollen(ep.gruppen) %}
+      {%- set anzahl = (rollen.dabei | length) + (rollen.tanz | length) + (rollen.sonderdienst | length) + (rollen.freiwillig | length) %}
+      <details class="emp-eintrag" data-emp-eintrag{% if not anzahl %} data-emp-alle{% endif %}>
+        <summary class="emp-zeile">
+          <span class="emp-zeit{% if not t.treffen or t.treffen == 'offen' or ':' not in t.treffen %} emp-zeit--text{% endif %}">
+            {%- if t.treffen == "offen" %}Zeit folgt
+            {%- elif t.treffen and ":" in t.treffen %}{{ t.treffen }} <small>Uhr</small>
+            {%- elif t.treffen %}{{ t.treffen }}
+            {%- else %}–{% endif -%}
+          </span>
+          <span class="emp-inhalt">
+            <span class="emp-titel">{{ t.titel }}{% if t.eigen %} <span class="emp-marke" title="Eigene CVP-Veranstaltung">CVP</span>{% endif %}</span>
+            {% if t.treffpunkt or t.fahrt %}<span class="emp-meta">{% if t.treffpunkt %}{{ t.treffpunkt }}{% endif %}{% if t.treffpunkt and t.fahrt %} · {% endif %}{% if t.fahrt == "offen" %}Fahrt folgt{% elif t.fahrt %}{{ t.fahrt }}{% endif %}</span>{% endif %}
+            {% if t.hinweis %}<span class="emp-hinweis">{{ t.hinweis }}</span>{% endif %}
+          </span>
+          <span class="emp-status" data-emp-status="gesamt">
+            {% if anzahl %}
+              {{ anzahl }} {% if anzahl == 1 %}Gruppe{% else %}Gruppen{% endif %}
+              {% if rollen.tanz.length or rollen.sonderdienst.length or rollen.freiwillig.length %}
+              <small>
+                {%- if rollen.tanz.length %}{{ rollen.tanz.length }} {% if rollen.tanz.length == 1 %}tanzt{% else %}tanzen{% endif %}{% endif -%}
+                {%- if rollen.sonderdienst.length %}{% if rollen.tanz.length %} · {% endif %}{{ rollen.sonderdienst.length }} Sonderdienstplan{% endif -%}
+                {%- if rollen.freiwillig.length %}{% if rollen.tanz.length or rollen.sonderdienst.length %} · {% endif %}{{ rollen.freiwillig.length }} freiwillig{% endif -%}
+              </small>
+              {% endif %}
+            {% else %}<span class="emp-offen">Gruppen noch offen</span>{% endif %}
+          </span>
+          {% for rolle, name in ROLLEN %}
+          {% if rollen[rolle].length %}<span class="emp-status emp-status--{{ rolle }}" data-emp-status="{{ rolle }}" hidden>{% if rolle == "dabei" %}{{ haken() }}{% else %}{{ name }}{% endif %}</span>{% endif %}
+          {% endfor %}
+          <svg class="emp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="emp-details">
+          {% if t.praesident %}<dl><dt>Präsident</dt><dd>{{ offen(t.praesident) }}</dd></dl>{% endif %}
+          <h3>Teilnehmende Gruppen</h3>
+          {% if anzahl %}
+          <dl>
+            {%- for rolle, name in ROLLEN %}
+            {%- if rollen[rolle].length %}
+            <dt>{% if rolle == "dabei" %}{{ haken() }}{% else %}{{ name }}{% endif %}</dt>
+            <dd>{%- for g in rollen[rolle] %}<span data-gruppe="{{ g.id }}" data-rolle="{{ rolle }}">{{ g.name }}</span>{% if not loop.last %}, {% endif %}{% endfor -%}</dd>
             {%- endif %}
             {%- endfor %}
-          </ul>
-          {%- else %}
-          <p class="emp-hinweis"><span class="emp-offen">Teilnehmende Gruppen werden bekanntgegeben</span></p>
-          {%- endif %}
+          </dl>
+          {% else %}<p>Teilnehmende Gruppen werden bekanntgegeben.</p>{% endif %}
         </div>
-      </li>
+      </details>
       {%- endfor %}
-    </ol>
+    </div>
   </section>
   {%- endfor %}
 </section>
