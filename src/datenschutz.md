@@ -39,6 +39,10 @@ Aus den Zugriffsdaten erstellt OVH für uns außerdem eine anonyme Besucherstati
 
 Die Website erscheint im hellen Design. Über das Symbol im Kopfbereich kannst du zum dunklen Design wechseln. Diese Auswahl speichert dein Browser lokal auf deinem Gerät (im sogenannten Local Storage), damit sie beim nächsten Besuch erhalten bleibt. Sie wird nicht an uns oder Dritte übertragen und enthält keine personenbezogenen Daten. Das Speichern ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Einstellung jederzeit über die Browsereinstellungen („Websitedaten löschen“) entfernen; die Seite erscheint dann wieder im hellen Design. Wechselst du über das Symbol zurück zum hellen Design, wird die gespeicherte Einstellung automatisch gelöscht.
 
+## Persönlicher Einmarschplan
+
+Wenn du im Einmarschplan eine Gruppe auswählst, speichert dein Browser die Gruppenkennung lokal auf deinem Gerät (Local Storage), damit beim nächsten Aufruf ohne Gruppenlink wieder dieselbe Gruppe angezeigt wird. Mit „Alle Gruppen“ oder durch Löschen der Websitedaten kannst du die gespeicherte Auswahl entfernen. Ein Link zu einem gefilterten Einmarschplan enthält die Gruppenkennung in der Seitenadresse. Die Suche im Einmarschplan wird direkt in deinem Browser ausgeführt.
+
 ## Kontakt per E-Mail oder Telefon
 
 Wenn du uns per E-Mail (z. B. an {{ site.kontakt.email }}, {{ site.kontakt.einmarsch }} oder {{ site.kontakt.vorstand }}) oder Telefon kontaktierst, verarbeiten wir deine Angaben ausschließlich zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und löschen sie, sobald sie dafür nicht mehr benötigt werden.

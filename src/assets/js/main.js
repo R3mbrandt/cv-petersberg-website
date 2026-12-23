@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------------------------------------------------------------
   //  Einmarschplan (Für Aktive): Gruppe filtern (?gruppe=… in der Adresse,
-  //  zum Teilen/Lesezeichen), vergangene Tage einklappen, drucken.
+  //  zum Teilen/Lesezeichen), Auswahl merken, Termine suchen und drucken.
   // ---------------------------------------------------------------
   const plan = document.querySelector("[data-emp]");
   if (plan) {
@@ -151,13 +151,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const tage = [...plan.querySelectorAll("[data-emp-tag]")];
     const vergangenKnopf = plan.querySelector("[data-emp-vergangene]");
     const druckKnopf = plan.querySelector("[data-emp-drucken]");
+    const suchknopf = plan.querySelector("[data-emp-suchknopf]");
+    const suche = plan.querySelector("[data-emp-suche]");
+    const suchfeld = plan.querySelector("[data-emp-suchfeld]");
     const ergebnis = plan.querySelector("[data-emp-ergebnis]");
     const leer = plan.querySelector("[data-emp-leer]");
     let zeigeVergangene = false;
     const istVergangen = (tag) => tag.dataset.datum < heute();
+    const gruppenSpeicher = "cvp-einmarschgruppe";
+    const gruppenIds = new Set([...auswahl.options].map((option) => option.value));
+    const normalisieren = (text) => text.toLocaleLowerCase("de-DE")
+      .replaceAll("ß", "ss").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    const suchtext = (eintrag, tag) => {
+      const inhalt = [...eintrag.querySelectorAll(".emp-zeit, .emp-inhalt")]
+        .map((element) => element.textContent.trim()).join(" ");
+      return normalisieren(`${inhalt} ${tag.querySelector(".emp-datum").textContent} ${tag.dataset.datum}`);
+    };
+    const passtZumSuchbegriff = (wort, text, datum) => {
+      const muster = wort.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4})?)?$/);
+      if (!muster) return text.includes(wort);
+      const [jahr, monat, tagzahl] = datum.split("-");
+      return Number(muster[1]) === Number(tagzahl) && Number(muster[2]) === Number(monat)
+        && (!muster[3] || jahr.endsWith(muster[3]));
+    };
 
     const anwenden = () => {
       const gruppe = auswahl.value;
+      const suchbegriffe = normalisieren((suchfeld?.value || "").trim()).split(/\s+/).filter(Boolean);
       let sichtbar = 0, vergangen = 0;
       tage.forEach((tag) => {
         let treffer = 0;
@@ -170,7 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
           e.querySelectorAll("[data-emp-status]").forEach((anzeige) => {
             anzeige.hidden = anzeige.dataset.empStatus !== status;
           });
-          const passt = !gruppe || !!mitglied || e.hasAttribute("data-emp-alle");
+          const passtZurGruppe = !gruppe || !!mitglied || e.hasAttribute("data-emp-alle");
+          const text = suchbegriffe.length ? suchtext(e, tag) : "";
+          const passt = passtZurGruppe && suchbegriffe.every((wort) => passtZumSuchbegriff(wort, text, tag.dataset.datum));
           e.hidden = !passt;
           if (passt) treffer++;
         });
@@ -180,21 +202,49 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!tag.hidden) sichtbar += treffer;
       });
       leer.hidden = sichtbar > 0;
+      leer.textContent = suchbegriffe.length ? "Keine passenden Termine gefunden." : "Für diese Gruppe stehen keine weiteren Einmärsche im Plan.";
       const gruppenname = auswahl.selectedOptions[0].textContent.trim();
-      ergebnis.textContent = `${sichtbar} ${sichtbar === 1 ? "Termin" : "Termine"} · ${gruppenname}`;
+      const einheit = suchbegriffe.length ? "Treffer" : sichtbar === 1 ? "Termin" : "Termine";
+      ergebnis.textContent = `${sichtbar} ${einheit} · ${gruppenname}`;
       vergangenKnopf.hidden = !vergangen || zeigeVergangene;
       vergangenKnopf.textContent = `Vergangene Einmärsche anzeigen (${vergangen})`;
     };
 
-    const start = new URLSearchParams(location.search).get("gruppe");
-    if (start && [...auswahl.options].some((o) => o.value === start)) auswahl.value = start;
-    auswahl.addEventListener("change", () => {
+    const aktualisiereAdresse = () => {
       const url = new URL(location.href);
       if (auswahl.value) url.searchParams.set("gruppe", auswahl.value);
       else url.searchParams.delete("gruppe");
       history.replaceState(null, "", url);
+    };
+    const start = new URLSearchParams(location.search).get("gruppe");
+    let gespeichert = null;
+    try { gespeichert = localStorage.getItem(gruppenSpeicher); } catch {}
+    if (gruppenIds.has(start)) auswahl.value = start;
+    else if (gruppenIds.has(gespeichert)) {
+      auswahl.value = gespeichert;
+      aktualisiereAdresse();
+    }
+    auswahl.addEventListener("change", () => {
+      try {
+        if (auswahl.value) localStorage.setItem(gruppenSpeicher, auswahl.value);
+        else localStorage.removeItem(gruppenSpeicher);
+      } catch {}
+      aktualisiereAdresse();
       anwenden();
     });
+    suchknopf?.addEventListener("click", () => {
+      suche.hidden = !suche.hidden;
+      const offen = !suche.hidden;
+      suchknopf.setAttribute("aria-expanded", String(offen));
+      suchknopf.setAttribute("aria-label", offen ? "Suche schließen" : "Termine suchen");
+      suchknopf.title = offen ? "Suche schließen" : "Termine suchen";
+      if (offen) suchfeld.focus();
+      else {
+        suchfeld.value = "";
+        anwenden();
+      }
+    });
+    suchfeld?.addEventListener("input", anwenden);
     vergangenKnopf.addEventListener("click", () => { zeigeVergangene = true; anwenden(); });
     druckKnopf.addEventListener("click", () => window.print());
 

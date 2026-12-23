@@ -26,10 +26,18 @@
         {%- endfor %}
       </select>
     </label>
+    <button type="button" class="emp-button emp-suchknopf" data-emp-suchknopf title="Termine suchen" aria-label="Termine suchen" aria-controls="emp-suche" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <span>Suchen</span>
+    </button>
     <button type="button" class="emp-button emp-drucken" data-emp-drucken title="Plan drucken" aria-label="Plan drucken">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7zM18 11h1"/></svg>
       <span>Drucken</span>
     </button>
+    <label class="emp-suche" data-emp-suche hidden>
+      <span class="visually-hidden">Veranstaltung, Treffpunkt oder Datum suchen</span>
+      <input id="emp-suche" type="search" placeholder="Name, Ort oder Datum" autocomplete="off" data-emp-suchfeld>
+    </label>
     <button type="button" class="emp-button emp-vergangene" data-emp-vergangene hidden>Vergangene Einmärsche anzeigen</button>
   </div>
   <p class="emp-ergebnis" data-emp-ergebnis aria-live="polite">{{ ep.termine | length }} Termine · Alle Gruppen</p>

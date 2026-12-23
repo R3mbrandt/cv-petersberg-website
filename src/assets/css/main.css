@@ -741,6 +741,13 @@ a.feature-media:hover img { transform: scale(1.03); }
 }
 .emp-button:hover, .emp-filter select:hover { border-color: var(--text-muted); }
 .emp-button svg { width: 1.0625rem; height: 1.0625rem; flex: none; }
+.emp-suchknopf[aria-expanded="true"] { background: var(--emp-flache); border-color: var(--text-muted); }
+.emp-suche { order: 1; flex: 1 1 100%; }
+.emp-suche input {
+  width: 100%; min-height: 2.75rem; padding: .5rem .75rem; font: inherit; font-size: .9375rem;
+  color: var(--text); background: var(--surface); border: 1px solid color-mix(in oklab, var(--text) 30%, var(--surface)); border-radius: .375rem;
+}
+.emp-suche input::placeholder { color: var(--text-muted); opacity: 1; }
 .emp-vergangene { order: 2; }
 .emp-ergebnis { margin: .9rem 0 1.3rem; color: var(--text-muted); font-size: .8125rem; }
 .emp-leer { padding: 1rem 1.25rem; background: var(--emp-flache); }
@@ -794,8 +801,9 @@ a.feature-media:hover img { transform: scale(1.03); }
   .emp-werkzeuge { align-items: end; padding-block: .75rem; gap: .6rem; }
   .emp-filter { flex: 1; min-width: 0; align-items: stretch; flex-direction: column; gap: .25rem; font-size: .8125rem; }
   .emp-filter select { min-width: 0; width: 100%; padding: .5rem; font-size: .875rem; }
-  .emp-drucken { width: 2.75rem; padding: .6rem; }
-  .emp-drucken span { display: none; }
+  .emp-drucken, .emp-suchknopf { width: 2.75rem; padding: .6rem; flex: none; }
+  .emp-drucken span, .emp-suchknopf span { display: none; }
+  .emp-suche input { font-size: 1rem; }
   .emp-vergangene { flex: 1 1 100%; }
   .emp-ergebnis { margin: .75rem 0 1rem; }
   .emp-tag { margin-bottom: 1.125rem; }
