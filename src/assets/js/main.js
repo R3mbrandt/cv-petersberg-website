@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
     nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-    matchMedia("(min-width: 52.01rem)").addEventListener("change", () => setOpen(false));
+    matchMedia("(max-width: 65rem)").addEventListener("change", () => setOpen(false));
   }
 
   // E-Mail-Adressen entschlüsseln (Spam-Schutz, siehe eleventy.config.js)

@@ -45,6 +45,8 @@ navigation:
     url: "/aktuelles/"
   - titel: "Termine"
     url: "/termine/"
+  - titel: "Für Aktive"
+    url: "/aktive/"
   - titel: "Verein"
     url: "/der-verein/"
   - titel: "Gruppen"

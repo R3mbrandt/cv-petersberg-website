@@ -165,7 +165,7 @@ main:focus { outline: none; }
 
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; }
 .main-nav a {
-  display: block; padding: .55rem .9rem; border-radius: 999px;
+  display: block; padding: .55rem .9rem; border-radius: 999px; white-space: nowrap;
   color: var(--text); text-decoration: none; font-weight: 600; font-size: .98rem;
 }
 .main-nav a:hover { background: var(--primary-soft); }
@@ -173,7 +173,10 @@ main:focus { outline: none; }
 
 .nav-toggle { display: none; }
 
-@media (max-width: 52rem) {
+@media (min-width: 65rem) and (max-width: 72rem) {
+  .main-nav a { padding-inline: .6rem; }
+}
+@media (max-width: 65rem) {
   .nav-toggle {
     display: grid; place-items: center; width: 3rem; height: 3rem;
     border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer;
@@ -664,7 +667,7 @@ a[data-mail], a[href^="mailto:"] { white-space: nowrap; }
 .social-icons a:hover { color: var(--primary); background: var(--primary-soft); }
 .social-icons svg { width: 1.2rem; height: 1.2rem; }
 :root[data-theme="dark"] .social-icons a:hover { color: var(--accent); }
-@media (max-width: 52rem) {
+@media (max-width: 65rem) {
   .social-icons { padding: 0; margin-right: .35rem; }
   .social-icons a { width: 2.5rem; height: 2.5rem; }
 }
@@ -696,7 +699,7 @@ a.feature-media:hover img { transform: scale(1.03); }
 .theme-toggle .icon-sun { display: none; }
 .header-inner .theme-toggle { order: 4; margin-left: .15rem; }
 .header-inner .nav-toggle { order: 5; }
-@media (max-width: 52rem) { .theme-toggle { width: 2.5rem; height: 2.5rem; margin-right: .35rem; } }
+@media (max-width: 65rem) { .theme-toggle { width: 2.5rem; height: 2.5rem; margin-right: .35rem; } }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle:hover { color: var(--accent); }
@@ -716,7 +719,7 @@ a.feature-media:hover img { transform: scale(1.03); }
 
 /* „Startseite“ nur im Handy-Menü – am Computer führt das Logo zur Startseite */
 .main-nav .nav-home { display: none; }
-@media (max-width: 52rem) {
+@media (max-width: 65rem) {
   .main-nav .nav-home { display: block; }
 }
 
