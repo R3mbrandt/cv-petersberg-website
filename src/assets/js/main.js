@@ -156,6 +156,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const suchfeld = plan.querySelector("[data-emp-suchfeld]");
     const ergebnis = plan.querySelector("[data-emp-ergebnis]");
     const leer = plan.querySelector("[data-emp-leer]");
+    const druck = plan.querySelector("[data-emp-druck]");
+    const drucktermine = druck?.querySelectorAll("[data-emp-drucktermin]");
     let zeigeVergangene = false;
     const istVergangen = (tag) => tag.dataset.datum < heute();
     const gruppenSpeicher = "cvp-einmarschgruppe";
@@ -248,15 +250,28 @@ document.addEventListener("DOMContentLoaded", () => {
     vergangenKnopf.addEventListener("click", () => { zeigeVergangene = true; anwenden(); });
     druckKnopf.addEventListener("click", () => window.print());
 
-    // Beim Drucken sind die Details aller sichtbaren Termine enthalten.
-    let vorDruckGeschlossen = [];
+    // Die Tabelle folgt der sichtbaren Auswahl, auch bei Strg/Cmd+P.
     window.addEventListener("beforeprint", () => {
-      vorDruckGeschlossen = [...plan.querySelectorAll("[data-emp-tag]:not([hidden]) details:not([hidden]):not([open])")];
-      vorDruckGeschlossen.forEach((e) => { e.open = true; });
-    });
-    window.addEventListener("afterprint", () => {
-      vorDruckGeschlossen.forEach((e) => { e.open = false; });
-      vorDruckGeschlossen = [];
+      if (!druck) return;
+      const einzeln = Boolean(auswahl.value);
+      druck.classList.toggle("emp-gruppenplan", einzeln);
+      druck.querySelector("[data-emp-kopf]").colSpan = einzeln ? 5 : gruppenIds.size + 4;
+      druck.querySelector("[data-emp-name]").textContent = auswahl.selectedOptions[0].textContent;
+      druck.querySelector("[data-emp-anzahl]").textContent = ergebnis.textContent.split(" · ")[0];
+      const suchtext = suchfeld?.value.trim();
+      const drucksuche = druck.querySelector("[data-emp-drucksuche]");
+      drucksuche.hidden = !suchtext;
+      drucksuche.textContent = suchtext ? `Suche: ${suchtext}` : "";
+      plan.querySelectorAll("[data-emp-eintrag]").forEach((eintrag, index) => {
+        const zeile = drucktermine[index];
+        zeile.hidden = eintrag.hidden || eintrag.closest("[data-emp-tag]").hidden;
+        if (!einzeln || zeile.hidden) return;
+        const status = eintrag.querySelector("[data-emp-status]:not([hidden])");
+        const rolle = zeile.querySelector("[data-emp-rolle]");
+        rolle.textContent = { dabei: "Dabei", gesamt: "Gruppen offen" }[status.dataset.empStatus]
+          || status.textContent.trim();
+        rolle.classList.toggle("emp-tanz", status.dataset.empStatus === "tanz");
+      });
     });
     plan.querySelector("[data-emp-werkzeuge]").hidden = false;
     anwenden();

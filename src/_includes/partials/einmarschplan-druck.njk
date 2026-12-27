@@ -1,0 +1,74 @@
+{#- Eine gemeinsame Tabelle für beide Formate. Ohne JavaScript wird der Gesamtplan gedruckt. #}
+{% set kuerzel = { dabei: "X", tanz: "T", sonderdienst: "S", freiwillig: "(X)" } %}
+<table class="emp-druck" data-emp-druck>
+  <colgroup>
+    <col class="emp-datumspalte">
+    <col class="emp-zeitspalte">
+    <col class="emp-titelspalte">
+    <col class="emp-ortsspalte">
+    <col class="emp-gesamt emp-fahrtspalte">
+    {% for g in ep.gruppen %}<col class="emp-gesamt">{% endfor %}
+    <col class="emp-einzeln emp-rollenspalte">
+  </colgroup>
+  <thead>
+    <tr>
+      <th colspan="{{ 5 + ep.gruppen.length }}" data-emp-kopf>
+        <div class="emp-druckzeile">
+          <span>CVP / {{ ep.titel.replace("Einmarschplan ", "") }}</span>
+          <span data-emp-drucksuche hidden></span>
+          {% if ep.stand %}<span>Stand {{ ep.stand | datum("short") }}</span>{% endif %}
+        </div>
+        <div class="emp-druckzeile">
+          <strong>Einmarschplan | <span data-emp-name>Alle Gruppen</span></strong>
+          <span data-emp-anzahl>{{ ep.termine | length }} Termine</span>
+        </div>
+        <div class="emp-legende emp-gesamt">
+          <span>X &nbsp; Dabei</span><span>T &nbsp; Tanz</span><span>S &nbsp; Sonderdienstplan</span>
+          <span>(X) &nbsp; Freiwillig</span><span>? &nbsp; Teilnahme offen</span>
+          <span>– &nbsp; Keine Angabe</span><span>Leeres Feld &nbsp; Nicht eingeteilt</span>
+        </div>
+      </th>
+    </tr>
+    <tr class="emp-spalten">
+      <th scope="col">Datum</th>
+      <th scope="col">Treffen</th>
+      <th scope="col">Veranstaltung</th>
+      <th scope="col">Treffpunkt<span class="emp-einzeln"> / Fahrt</span></th>
+      <th scope="col" class="emp-gesamt">Fahrt</th>
+      {% for g in ep.gruppen %}
+      <th scope="col" class="emp-gesamt emp-gruppenname"><span>{{ g.name | replace("mannschaft", "­mannschaft") | replace("mariechen", "­mariechen") }}</span></th>
+      {% endfor %}
+      <th scope="col" class="emp-einzeln">Rolle</th>
+    </tr>
+  </thead>
+  {% for datum, liste in ep.termine | groupby("datum") %}
+  <tbody>
+    {% for t in liste %}
+    {% set rollen = t | einmarschRollen(ep.gruppen) %}
+    {% set offen = not (rollen.dabei.length or rollen.tanz.length or rollen.sonderdienst.length or rollen.freiwillig.length) %}
+    {% set fahrt = "Offen" if t.fahrt == "offen" else t.fahrt %}
+    <tr data-emp-drucktermin>
+      <td>{{ datum | datum("druck") | replace(". ", " ") | replace(",", "") }}</td>
+      <td>{{ "Zeit folgt" if t.treffen == "offen" else ("Nach Zugende" if t.treffen == "nach dem Zugende" else t.treffen or "–") }}</td>
+      <td><b>{{ t.titel }}</b>{% if t.hinweis %}<br>{{ t.hinweis }}{% endif %}</td>
+      <td>{{ t.treffpunkt or "–" }}{% if fahrt %}<span class="emp-einzeln"><br>{{ fahrt }}</span>{% endif %}</td>
+      <td class="emp-gesamt">{{ fahrt or "–" }}</td>
+      {% for g in ep.gruppen %}
+      <td class="emp-gesamt emp-zeichen">
+        {%- if offen -%}?
+        {%- elif t.hinweis == g.name + ": wird bekanntgegeben" -%}?
+        {%- else -%}
+          {%- for rolle, gruppen in rollen -%}
+            {%- for gruppe in gruppen -%}
+              {%- if gruppe.id == g.id -%}<span class="emp-{{ rolle }}">{{ kuerzel[rolle] }}</span>{%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </td>
+      {% endfor %}
+      <td class="emp-einzeln" data-emp-rolle>Gruppen offen</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% endfor %}
+</table>

@@ -824,29 +824,82 @@ a.feature-media:hover img { transform: scale(1.03); }
   .emp-details { padding: .75rem .75rem .9375rem; }
   .emp-details dl { grid-template-columns: 5.875rem minmax(0, 1fr); gap: .375rem .5625rem; font-size: .75rem; }
 }
+.emp-druck { display: none; }
+
 @media print {
-  @page { margin: 12mm 10mm; }
+  @page emp-gesamt {
+    size: A4 landscape;
+    margin: 11mm 11mm 15mm;
+    @bottom-right { vertical-align: top; padding-top: .4mm; content: "Seite " counter(page) " von " counter(pages); font: 10pt Arial, sans-serif; }
+  }
+  @page emp-gruppe {
+    size: A4 portrait;
+    margin: 11mm 11mm 15mm;
+    @bottom-right { vertical-align: top; padding-top: .4mm; content: "Seite " counter(page) " von " counter(pages); font: 10pt Arial, sans-serif; }
+  }
   .emp-seite { width: 100%; max-width: none; margin: 0; }
-  .emp-werkzeuge, .emp-nachsatz, .emp-chevron { display: none !important; }
-  .emp-kopf { flex-direction: row; margin-bottom: .6rem; }
-  .emp-kopf h1 { font-size: 16pt; }
-  .emp-kampagne, .emp-stand { font-size: 9pt; }
-  .emp-ergebnis { margin: 0 0 .5rem; font-size: 8pt; }
-  .emp-tag { margin-bottom: .6rem; }
-  .emp-datum { font-size: 9pt; padding: .15rem; break-after: avoid; }
-  .emp-eintrag { break-inside: avoid; border-bottom: 1px solid #bbb; }
-  .emp-zeile { grid-template-columns: 3.5rem minmax(0, 1fr) 8rem; gap: .4rem; padding: .2rem; }
-  .emp-zeit { grid-column: 1; grid-row: 1; }
-  .emp-inhalt { grid-column: 2; grid-row: 1; }
-  .emp-status { grid-column: 3; grid-row: 1; }
-  .emp-zeit, .emp-titel, .emp-status, .emp-meta, .emp-hinweis, .emp-details { font-size: 8pt; color: #000; }
-  .emp-kampagne, .emp-stand, .emp-ergebnis, .emp-offen { color: #000; }
-  :root[data-theme="dark"] :is(.emp-marke, .emp-status--tanz, .emp-details .is-meine) { color: #000; }
-  .emp-status small, .emp-zeit small, .emp-marke { font-size: 7pt; color: #000; }
-  .emp-haken { color: #000 !important; width: .9rem; height: .9rem; }
-  .emp-details { padding: .2rem .2rem .35rem 3.9rem; }
-  .emp-details dl { grid-template-columns: 6rem minmax(0, 1fr); gap: .1rem .3rem; }
-  .emp-details h3 { font-size: 8pt; margin: .2rem 0; }
-  .emp-datum, .emp-zeile, .emp-details, .emp-eintrag[open] .emp-zeile { background: #fff; }
-  .emp-details .is-meine { color: #000; }
+  .emp-nachsatz, .emp > :not(.emp-druck, .emp-leer) { display: none !important; }
+  .emp-druck {
+    page: emp-gesamt;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    color: #202822;
+    font: 10pt/1.14 Arial, sans-serif;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .emp-druck.emp-gruppenplan { page: emp-gruppe; }
+  .emp-druck:not(.emp-gruppenplan) .emp-einzeln,
+  .emp-gruppenplan .emp-gesamt { display: none; }
+  .emp-druck thead { display: table-header-group; }
+  .emp-druck tbody, .emp-druck tr { break-inside: avoid; }
+  .emp-druck th, .emp-druck td { text-align: left; vertical-align: top; padding: 2pt 3pt; overflow-wrap: anywhere; }
+  .emp-druck th { color: #183a2a; }
+  .emp-druck [data-emp-kopf] { padding: 0; }
+  .emp-druckzeile, .emp-legende { display: flex; justify-content: space-between; align-items: baseline; gap: 5pt; }
+  .emp-druckzeile strong { font-size: 20pt; line-height: 1.4; }
+  .emp-druckzeile + .emp-druckzeile { border-bottom: 1.2pt solid #183a2a; margin: 3pt 0 6pt; }
+  /* Chromium wiederholt den Tabellenkopf nur bis zu einem Viertel der bedruckbaren Höhe. */
+  .emp-druck:not(.emp-gruppenplan) .emp-druckzeile strong { font-size: 18pt; line-height: 1.25; }
+  .emp-druck:not(.emp-gruppenplan) .emp-druckzeile + .emp-druckzeile { margin: 1pt 0 4pt; }
+  .emp-druckzeile > span { white-space: nowrap; }
+  .emp-druckzeile [data-emp-drucksuche] { white-space: normal; text-align: center; }
+  .emp-legende { margin-bottom: 4pt; font-size: 9.5pt; }
+  .emp-spalten th { background: #e6eee8; vertical-align: bottom; padding-block: 6pt; }
+  .emp-druck .emp-gruppenname, .emp-druck .emp-zeichen {
+    text-align: center;
+    border-inline: .5pt solid #c7d1c9;
+    padding-inline: 0;
+  }
+  .emp-druck .emp-gruppenname { padding-block: 3pt; }
+  .emp-gruppenname span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: 66pt;
+    font-size: 9.5pt;
+    line-height: 1.1;
+    hyphens: auto;
+  }
+  .emp-druck tbody tr { border-top: .5pt solid #c6d0c8; }
+  .emp-druck tbody tr:first-child { border-top: .8pt solid #758879; }
+  .emp-druck tbody tr:nth-child(even) { background: #f4f6f4; }
+  .emp-druck tbody:last-child { border-bottom: 1pt solid #183a2a; }
+  .emp-druck td:first-child, .emp-druck td:nth-child(2), .emp-druck td:last-child, .emp-zeichen { font-weight: bold; }
+  .emp-druck td:first-child, .emp-druck td:last-child { color: #183a2a; }
+  .emp-druck td.emp-tanz, .emp-zeichen .emp-tanz { color: #a61427; }
+  .emp-datumspalte { width: 68pt; }
+  .emp-zeitspalte { width: 63pt; }
+  .emp-titelspalte { width: 184pt; }
+  .emp-ortsspalte { width: 106pt; }
+  .emp-fahrtspalte { width: 36pt; }
+  .emp-druck:not(.emp-gruppenplan) td { padding-block: 2.8pt; }
+  .emp-gruppenplan .emp-datumspalte { width: 75pt; }
+  .emp-gruppenplan .emp-zeitspalte { width: 77pt; }
+  .emp-gruppenplan .emp-titelspalte { width: auto; }
+  .emp-gruppenplan .emp-ortsspalte { width: 112pt; }
+  .emp-rollenspalte { width: 95pt; }
+  .emp-gruppenplan td { padding-block: 3pt; line-height: 1.2; }
 }

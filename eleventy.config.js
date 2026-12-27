@@ -56,6 +56,7 @@ export default function (eleventyConfig) {
     const opts = {
       long: { weekday: "long", day: "numeric", month: "long", year: "numeric" },
       short: { day: "2-digit", month: "2-digit", year: "numeric" },
+      druck: { weekday: "short", day: "2-digit", month: "2-digit" },
       day: { day: "2-digit" },
       month: { month: "short" },
       weekday: { weekday: "short" },
