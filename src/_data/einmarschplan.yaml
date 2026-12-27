@@ -2,7 +2,7 @@
 # Rollen je Termin: dabei (X), tanz (T), sonderdienst (S = Sonderdienstplan), freiwillig ((X)).
 # „offen“ wird auf der Seite als „wird bekanntgegeben“ angezeigt.
 titel: Einmarschplan Kampagne 2026/27
-stand: '2026-12-04'
+stand: '2026-12-27'
 gruppen:
 - id: prinzenmannschaft
   name: Prinzenmannschaft
@@ -93,7 +93,7 @@ termine:
   tanz: [crazy-kids]
 - datum: '2027-01-09'
   titel: Kids Dance Künzell
-  treffen: '14:15'
+  treffen: '14:30'
   treffpunkt: Propsteihaus
   fahrt: PKW
   tanz: [blue-babes, little-blue-babes]
@@ -129,20 +129,15 @@ termine:
   treffen: im Anschluss
   praesident: Jochen / Tamino
   fahrt: Bus
-  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, prinzenmariechen]
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
   tanz: [blue-babes, little-blue-babes]
 - datum: '2027-01-10'
   titel: Rathaussturm Künzell
   treffen: im Anschluss
   praesident: Jochen / Tamino
   fahrt: Bus
-  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, prinzenmariechen]
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
   tanz: [blue-babes, little-blue-babes]
-- datum: '2027-01-10'
-  titel: Frühschoppen Langenbieber
-  treffen: im Anschluss
-  fahrt: PKW
-  tanz: [shotzz]
 - datum: '2027-01-10'
   titel: U14 Haimbach
   treffen: im Anschluss
@@ -152,7 +147,7 @@ termine:
   tanz: [crazy-kids, tanzmaeuse]
 - datum: '2027-01-15'
   titel: Kappenabend FFW Fulda
-  treffen: '19:00'
+  treffen: '18:30'
   treffpunkt: Propsteihaus
   praesident: Frank
   fahrt: Bus
@@ -172,7 +167,7 @@ termine:
   tanz: [shotzz]
 - datum: '2027-01-16'
   titel: Empfang Ministerpräsident Wiesbaden
-  treffen: 08:00
+  treffen: '09:00'
   treffpunkt: Ochsenwiese
   fahrt: Bus
   dabei: [prinzenmannschaft, prinzenmariechen]
@@ -262,15 +257,15 @@ termine:
   sonderdienst: [elferrat, ratsfrauen, shotzz]
 - datum: '2027-01-24'
   titel: Kinderfastnacht Bachrain
-  treffen: '13:30'
+  treffen: '12:50'
   treffpunkt: Propsteihaus
   praesident: Tamino
   fahrt: PKW
   dabei: [kindermannschaft, kinderelferrat]
-  tanz: [crazy-kids]
+  tanz: [crazy-kids, tanzmaeuse]
 - datum: '2027-01-28'
   titel: Garden für Garden
-  treffen: offen
+  treffen: '18:30'
   treffpunkt: Propsteihaus
   fahrt: PKW
   dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
@@ -285,8 +280,14 @@ termine:
   dabei: [prinzenmannschaft, kindermannschaft, ratsfrauen]
   tanz: [green-diamonds, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes, crazy-kids, tanzmaeuse]
 - datum: '2027-01-30'
+  titel: Gipfeltreffen Wasserkuppe
+  treffen: '09:30'
+  treffpunkt: Kaiserwiesen
+  fahrt: Bus
+  dabei: [prinzenmannschaft, prinzenmariechen]
+- datum: '2027-01-30'
   titel: Dipperz
-  treffen: '18:30'
+  treffen: '19:00'
   treffpunkt: Propsteihaus
   praesident: Roland
   fahrt: Bus
@@ -318,22 +319,31 @@ termine:
   praesident: Tamino
   fahrt: Bus
   dabei: [kindermannschaft, elferrat, ratsfrauen, jugendrat, kinderelferrat]
-  tanz: [crazy-kids, tanzmaeuse]
+  tanz: [crazy-kids]
 - datum: '2027-01-31'
   titel: Frühschoppen Neuhof
   treffen: '13:15'
   treffpunkt: Propsteihaus
-  praesident: Tamino / Frank
+  praesident: Tamino
   fahrt: Bus
-  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, shotzz, tanzmariechen, prinzenmariechen]
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, shotzz, tanzmariechen, prinzenmariechen, blue-babes, little-blue-babes]
   tanz: [green-diamonds]
 - datum: '2027-01-31'
   titel: Kinderfest Maberzell
-  praesident: Tamino / Frank
+  praesident: Tamino
   fahrt: Bus
-  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen]
+  dabei: [prinzenmannschaft, elferrat, ratsfrauen, jugendrat, green-diamonds, shotzz, prinzenmariechen, blue-babes, little-blue-babes]
   tanz: [tanzmariechen]
   hinweis: komplette Mannschaft
+- datum: '2027-01-31'
+  titel: Kinderfest Südend
+  treffen: '15:00'
+  treffpunkt: Propsteihaus
+  praesident: Roland / Es
+  fahrt: PKW
+  dabei: [kindermannschaft, kinderelferrat]
+  tanz: [tanzmaeuse]
+  freiwillig: [elferrat, ratsfrauen]
 - datum: '2027-02-03'
   eigen: true
   titel: Kinderfest
@@ -373,7 +383,7 @@ termine:
 - datum: '2027-02-04'
   titel: Weiberfastnacht Palliativ Stiftung
   treffen: '12:00'
-  treffpunkt: Am Bahnhof 2
+  treffpunkt: Am Bahnhof 2/E+2
   praesident: Frank
   fahrt: PKW
   dabei: [prinzenmannschaft, kindermannschaft, prinzenmariechen]
